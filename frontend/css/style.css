@@ -44,14 +44,16 @@ a {
   color: var(--green);
 }
 .brand-mark {
-  width: 34px;
+  min-width: 34px;
   height: 34px;
+  padding: 0 9px;
   background: var(--green);
   border-radius: 11px;
   color: white;
   display: grid;
   place-items: center;
-  font-size: 19px;
+  font-size: 13px;
+  letter-spacing: 0.5px;
 }
 .main-nav {
   display: flex;

@@ -41,12 +41,15 @@ body.app-body {
 }
 .app-brand-mark {
   height: 34px;
-  width: 34px;
+  min-width: 34px;
+  padding: 0 8px;
   background: var(--g);
   color: #fff;
   border-radius: 11px;
   display: grid;
   place-items: center;
+  font-size: 13px;
+  letter-spacing: 0.5px;
 }
 .app-nav-label {
   font-size: 10px;
