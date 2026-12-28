@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobHub | Applicant Workspace</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/applicant.css">
+</head>
+
+<body class="app-body">
+    <div class="app-shell">
+        <aside class="app-sidebar"><a class="app-brand" href="../../index.html"><span class="app-brand-mark">J</span>
+                JobHub</a>
+            <div class="app-nav-label">WORKSPACE</div>
+            <nav class="app-nav"><a class="" href="dashboard.html"><span>⌂</span>Dashboard</a><a class="active"
+                    href="find-jobs.html"><span>⌕</span>Find Jobs</a><a class=""
+                    href="applications.html"><span>▤</span>My Applications</a><a class=""
+                    href="saved-jobs.html"><span>♡</span>Saved Jobs</a><a class="" href="profile.html"><span>◉</span>My
+                    Profile</a><a class="" href="resume.html"><span>▧</span>Resume / CV</a></nav>
+            <div class="app-sidebar-bottom"><a href="#"
+                    id="logout-link">↪ &nbsp; Log Out</a></div>
+        </aside>
+        <main class="app-main">
+            <header class="app-topbar">
+                <div><small>Applicant Workspace</small><strong id="topbar-name">Welcome back</strong></div>
+                <div class="app-avatar" id="user-avatar">J</div>
+            </header>
+            <div class="app-content">
+                <section class="app-welcome">
+                    <div>
+                        <h1>Find Jobs</h1>
+                        <p>Explore open opportunities and find your next step.</p>
+                    </div>
+                </section>
+                <section class="app-panel">
+                    <form class="app-filterbar" id="workspace-job-search"><input name="title" id="job-keyword"
+                            placeholder="Job title or keyword"><input name="location" id="job-location"
+                            placeholder="Location"><select name="employment_type">
+                            <option value="">All employment types</option>
+                            <option value="full_time">Full time</option>
+                            <option value="part_time">Part time</option>
+                            <option value="contract">Contract</option>
+                            <option value="internship">Internship</option>
+                        </select><button class="app-btn">Search jobs</button></form>
+                    <div id="workspace-jobs" class="app-job-list">
+                        <div class="app-empty">Loading jobs…</div>
+                    </div>
+                    <div id="jobs-message" class="app-message"></div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="../../js/api.js"></script>
+    <script src="../../js/applicant.js"></script>
+</body>
+
+</html>

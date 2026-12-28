@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobHub | Employer Settings</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/applicant.css">
+    <link rel="stylesheet" href="../../css/employer.css">
+</head>
+<body class="app-body">
+<div class="app-shell">
+    <aside class="app-sidebar">
+        <a class="app-brand" href="../../index.html"><span class="app-brand-mark">J</span> JobHub</a>
+        <div class="app-nav-label">EMPLOYER WORKSPACE</div>
+        <nav class="app-nav">
+            <a href="dashboard.html"><span>⌂</span> Dashboard</a>
+            <a href="post-job.html"><span>＋</span> Post a Job</a>
+            <a href="my-jobs.html"><span>▤</span> My Jobs</a>
+            <a href="applicants.html"><span>♙</span> Applicants</a>
+            <a href="interviews.html"><span>▣</span> Interviews</a>
+            <a href="company-profile.html"><span>◉</span> Company Profile</a>
+            <a class="active" href="settings.html"><span>⚙</span> Settings</a>
+            <a href="help.html"><span>?</span> Help Center</a>
+        </nav>
+        <div class="app-sidebar-bottom">
+            <a href="#" id="logout-link">↪ &nbsp; Log Out</a>
+        </div>
+    </aside>
+
+    <main class="app-main">
+        <header class="app-topbar">
+            <div>
+                <small>Employer Workspace</small>
+                <strong id="topbar-name">Settings</strong>
+            </div>
+            <div class="app-avatar" id="user-avatar">J</div>
+        </header>
+
+        <div class="app-content">
+            <section class="app-welcome">
+                <div>
+                    <h1>Workspace Settings</h1>
+                    <p>Manage your employer account and company preferences.</p>
+                </div>
+                <a class="app-btn" href="company-profile.html">Edit Company Profile</a>
+            </section>
+
+            <section class="app-panel">
+                <div class="app-panel-head">
+                    <h2>Account Details</h2>
+                </div>
+                <div class="app-note">
+                    Signed in as <strong id="settings-user-name">Employer</strong> (<span id="settings-user-email">—</span>).
+                    Update your public company details from <a href="company-profile.html">Company Profile</a>.
+                </div>
+            </section>
+
+            <section class="app-panel">
+                <div class="app-panel-head">
+                    <h2>Security &amp; Password</h2>
+                </div>
+                <form id="change-password-form" class="app-form">
+                    <label>
+                        Current password
+                        <input type="password" name="current_password" required>
+                    </label>
+                    <label>
+                        New password
+                        <input type="password" name="new_password" minlength="8" placeholder="At least 8 characters" required>
+                    </label>
+                    <label>
+                        Confirm new password
+                        <input type="password" name="confirm_password" minlength="8" placeholder="Re-enter new password" required>
+                    </label>
+                    <p id="change-password-message" class="app-message" aria-live="polite"></p>
+                    <button type="submit" class="app-btn">Update Password</button>
+                </form>
+            </section>
+        </div>
+    </main>
+</div>
+
+<script src="../../js/api.js"></script>
+<script src="../../js/employer.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create account | JobHub</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/forms.css" />
+  </head>
+  <body>
+    <main class="auth-page">
+      <aside class="auth-side">
+        <a class="brand" href="../index.html"
+          ><span class="brand-mark">J</span> JobHub</a
+        >
+        <div>
+          <span class="eyebrow">START SOMETHING GOOD</span>
+          <h1>Make room for what's next.</h1>
+          <p>
+            Create your account and take the next step toward a better
+            connection.
+          </p>
+        </div>
+        <small>Good work. Better connections.</small>
+      </aside>
+      <section class="auth-main">
+        <form class="auth-box" id="register-form">
+          <h2>Create your account</h2>
+          <p>Choose how you want to use JobHub.</p>
+          <div class="form-group">
+            <label for="full_name">Full name</label
+            ><input
+              id="full_name"
+              name="full_name"
+              placeholder="Your full name"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="reg-email">Email address</label
+            ><input
+              id="reg-email"
+              name="email"
+              type="email"
+              placeholder="you@example.com"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="reg-password">Password</label
+            ><input
+              id="reg-password"
+              name="password"
+              type="password"
+              minlength="8"
+              placeholder="At least 8 characters"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label>Account type</label>
+            <div class="role-choice">
+              <label
+                ><input type="radio" name="role" value="applicant" checked />
+                Applicant</label
+              ><label
+                ><input type="radio" name="role" value="employer" />
+                Employer</label
+              >
+            </div>
+          </div>
+          <p class="form-message" id="message" aria-live="polite"></p>
+          <button class="btn btn-primary" type="submit">
+            Create account <span>→</span>
+          </button>
+          <div class="auth-switch">
+            Already have an account? <a href="login.html">Sign in</a>
+          </div>
+          <div class="auth-switch">
+            <a href="../index.html">← Back to JobHub</a>
+          </div>
+        </form>
+      </section>
+    </main>
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script>
+      const params = new URLSearchParams(location.search);
+      if (params.get("role") === "employer") {
+        document.querySelector('input[value="employer"]').checked = true;
+      }
+    </script>
+  </body>
+</html>

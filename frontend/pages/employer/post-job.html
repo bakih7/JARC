@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post a Job | JobHub</title>
+
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/applicant.css">
+    <link rel="stylesheet" href="../../css/employer.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <aside class="app-sidebar">
+
+        <div class="app-brand">
+            <h2>JobHub</h2>
+        </div>
+
+        <nav class="app-nav">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="post-job.html" class="active">Post a Job</a>
+            <a href="my-jobs.html">My Jobs</a>
+            <a href="applicants.html">Applicants</a>
+            <a href="interviews.html">Interviews</a>
+            <a href="company-profile.html">Company Profile</a>
+            <a href="settings.html">Settings</a>
+            <a href="help.html">Help Center</a>
+            <a href="#" id="logout-link">Log Out</a>
+        </nav>
+
+    </aside>
+
+
+    <main class="app-main">
+
+        <header class="app-topbar">
+            <div>
+                <h2>Post a Job</h2>
+                <p>Create a new job opportunity.</p>
+            </div>
+
+            <div id="topbar-name"></div>
+        </header>
+
+
+        <section class="app-content">
+
+            <div class="app-panel">
+
+                <div class="app-panel-header">
+                    <h2>Job Information</h2>
+                    <p>Provide the details applicants need to know.</p>
+                </div>
+
+
+                <form id="post-job-form" class="app-form">
+
+                    <div class="form-group">
+                        <label for="job-title">Job Title</label>
+                        <input
+                            type="text"
+                            id="job-title"
+                            name="title"
+                            placeholder="Example: Frontend Developer"
+                            required
+                        >
+                    </div>
+                
+                  <div class="form-group">
+                        <label for="job-description">Job Description</label>
+                        <textarea
+                            id="job-description"
+                            name="description"
+                            rows="6"
+                            placeholder="Describe the responsibilities, requirements, and qualifications for this job..."
+                            required
+                        ></textarea>
+                    </div>
+
+                   
+
+
+                    <div class="form-group">
+                        <label for="job-category">Category</label>
+                        <input
+                            type="text"
+                            id="job-category"
+                            name="category"
+                            placeholder="Example: Information Technology"
+                        >
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="job-location">Location</label>
+                        <input
+                            type="text"
+                            id="job-location"
+                            name="location"
+                            placeholder="Example: Hawassa, Ethiopia"
+                            required
+                        >
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="employment-type">Employment Type</label>
+
+                        <select
+                            id="employment-type"
+                            name="employment_type"
+                            required
+                        >
+                            <option value="">Select employment type</option>
+                            <option value="full_time">Full Time</option>
+                            <option value="part_time">Part Time</option>
+                            <option value="contract">Contract</option>
+                            <option value="internship">Internship</option>
+                            <option value="remote">Remote</option>
+                        </select>
+                    </div>
+                  <div class="form-group">
+                    <label for="salary-min">Minimum Salary (Optional)</label>
+                     <input
+                            type="number"
+                            id="salary-min"
+                            name="salary_min"
+                            min="0"
+                            placeholder="Enter minimum salary"
+                        >
+                 </div>
+
+<div class="form-group">
+    <label for="salary-max">Maximum Salary (Optional)</label>
+    <input
+        type="number"
+        id="salary-max"
+        name="salary_max"
+        min="0"
+        placeholder="Enter maximum salary"
+    >
+</div>
+
+<div class="form-group">
+    <label for="currency">Currency</label>
+    <select id="currency" name="currency">
+        <option value="ETB">ETB</option>
+        <option value="USD">USD</option>
+    </select>
+</div>
+
+<div class="form-group">
+    <label for="deadline">Application Deadline (Optional)</label>
+    <input
+        type="date"
+        id="deadline"
+        name="deadline"
+    >
+</div>
+
+
+                    <div id="post-job-message" class="app-message"></div>
+
+
+                    <button type="submit" class="app-btn">
+                        Publish Job
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="../../js/api.js"></script>
+<script src="../../js/employer.js"></script>
+
+</body>
+</html>

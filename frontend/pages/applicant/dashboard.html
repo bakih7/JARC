@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobHub | Applicant Workspace</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/applicant.css">
+</head>
+
+<body class="app-body">
+    <div class="app-shell">
+        <aside class="app-sidebar"><a class="app-brand" href="../../index.html"><span class="app-brand-mark">J</span>
+                JobHub</a>
+            <div class="app-nav-label">WORKSPACE</div>
+            <nav class="app-nav"><a class="active" href="dashboard.html"><span>⌂</span>Dashboard</a><a class=""
+                    href="find-jobs.html"><span>⌕</span>Find Jobs</a><a class=""
+                    href="applications.html"><span>▤</span>My Applications</a><a class=""
+                    href="saved-jobs.html"><span>♡</span>Saved Jobs</a><a class="" href="profile.html"><span>◉</span>My
+                    Profile</a><a class="" href="resume.html"><span>▧</span>Resume / CV</a></nav>
+            <div class="app-sidebar-bottom"><a href="#"
+                    id="logout-link">↪ &nbsp; Log Out</a></div>
+        </aside>
+        <main class="app-main">
+            <header class="app-topbar">
+                <div><small>Applicant Workspace</small><strong id="topbar-name">Welcome back</strong></div>
+                <div class="app-avatar" id="user-avatar">J</div>
+            </header>
+            <div class="app-content">
+                <section class="app-welcome">
+                    <div>
+                        <h1 id="welcome-title">Good to see you again!</h1>
+                        <p>Here is an overview of your job search progress.</p>
+                    </div><a class="app-btn" href="find-jobs.html">Find a job →</a>
+                </section>
+                <section class="app-stats">
+                    <article class="app-stat">
+                        <div class="app-stat-top">Total applications <span class="app-stat-icon">▤</span></div><strong
+                            id="stat-total">—</strong><small>Applications submitted</small>
+                    </article>
+                    <article class="app-stat">
+                        <div class="app-stat-top">Pending review <span class="app-stat-icon">◷</span></div><strong
+                            id="stat-pending">—</strong><small>Waiting for an update</small>
+                    </article>
+                    <article class="app-stat">
+                        <div class="app-stat-top">Shortlisted <span class="app-stat-icon">✦</span></div><strong
+                            id="stat-shortlisted">—</strong><small>Applications shortlisted</small>
+                    </article>
+                    <article class="app-stat">
+                        <div class="app-stat-top">Hired <span class="app-stat-icon">✓</span></div><strong
+                            id="stat-hired">—</strong><small>Successful applications</small>
+                    </article>
+                </section>
+                <div class="app-grid-two">
+                    <section class="app-panel">
+                        <div class="app-panel-head">
+                            <h2>Recent applications</h2><a href="applications.html">View all →</a>
+                        </div>
+                        <div class="app-table-wrap">
+                            <table class="app-table">
+                                <thead>
+                                    <tr>
+                                        <th>POSITION</th>
+                                        <th>DATE APPLIED</th>
+                                        <th>STATUS</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recent-applications">
+                                    <tr>
+                                        <td colspan="3">Loading…</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div id="dashboard-message" class="app-message"></div>
+                    </section>
+                    <section class="app-panel">
+                        <div class="app-panel-head">
+                            <h2>Keep exploring</h2>
+                        </div>
+                        <div class="app-job-list">
+                            <div class="app-job">
+                                <div class="app-job-logo">⌕</div>
+                                <div class="app-job-info"><strong>Discover new opportunities</strong><small>Explore open
+                                        roles across different fields.</small></div><a href="find-jobs.html">Explore</a>
+                            </div>
+                            <div class="app-job">
+                                <div class="app-job-logo">▤</div>
+                                <div class="app-job-info"><strong>Track your applications</strong><small>Follow updates
+                                        from employers.</small></div><a href="applications.html">View</a>
+                            </div>
+                            <div class="app-job">
+                                <div class="app-job-logo">◉</div>
+                                <div class="app-job-info"><strong>Complete your profile</strong><small>Keep your contact
+                                        details up to date.</small></div><a href="profile.html">Update</a>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="../../js/api.js"></script>
+    <script src="../../js/applicant.js"></script>
+</body>
+
+</html>

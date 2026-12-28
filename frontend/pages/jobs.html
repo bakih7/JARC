@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Browse Jobs | JobHub</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/forms.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="../index.html"
+        ><span class="brand-mark">J</span> JobHub</a
+      >
+      <nav class="main-nav">
+        <a href="jobs.html">Browse Jobs</a
+        ><a href="../index.html#employers">For Employers</a
+        ><a href="login.html">Login</a
+        ><a class="btn btn-primary nav-cta" href="register.html">Get Started</a>
+      </nav>
+      <button class="menu-toggle" aria-label="Open navigation">☰</button>
+    </header>
+    <section class="page-header">
+      <span class="eyebrow">FIND YOUR NEXT OPPORTUNITY</span>
+      <h1>Explore jobs</h1>
+      <p>Discover opportunities that fit your skills, interests and goals.</p>
+    </section>
+    <main class="jobs-layout">
+      <aside class="filter-panel">
+        <h3>Search & filter</h3>
+        <label for="title">Keyword</label
+        ><input id="title" placeholder="Job title or keyword" /><label
+          for="location"
+          >Location</label
+        ><input id="location" placeholder="City or location" /><label
+          for="employment"
+          >Employment type</label
+        ><select id="employment">
+          <option value="">All types</option>
+          <option value="full_time">Full time</option>
+          <option value="part_time">Part time</option>
+          <option value="contract">Contract</option>
+          <option value="internship">Internship</option>
+          <option value="remote">Remote</option></select
+        ><button
+          class="btn btn-primary"
+          id="search-button"
+          style="width: 100%; margin-top: 20px"
+        >
+          Search jobs
+        </button>
+      </aside>
+      <section class="results-panel">
+        <div class="results-top">
+          <strong>Available opportunities</strong
+          ><span id="job-count" class="muted">Loading...</span>
+        </div>
+        <div id="job-results" class="loading">Loading jobs from JobHub...</div>
+      </section>
+    </main>
+    <script src="../js/api.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/jobs.js"></script>
+  </body>
+</html>

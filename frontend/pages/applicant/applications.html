@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobHub | Applicant Workspace</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/applicant.css">
+</head>
+
+<body class="app-body">
+    <div class="app-shell">
+        <aside class="app-sidebar"><a class="app-brand" href="../../index.html"><span class="app-brand-mark">J</span>
+                JobHub</a>
+            <div class="app-nav-label">WORKSPACE</div>
+            <nav class="app-nav"><a class="" href="dashboard.html"><span>⌂</span>Dashboard</a><a class=""
+                    href="find-jobs.html"><span>⌕</span>Find Jobs</a><a class="active"
+                    href="applications.html"><span>▤</span>My Applications</a><a class=""
+                    href="saved-jobs.html"><span>♡</span>Saved Jobs</a><a class="" href="profile.html"><span>◉</span>My
+                    Profile</a><a class="" href="resume.html"><span>▧</span>Resume / CV</a></nav>
+            <div class="app-sidebar-bottom"><a href="#"
+                    id="logout-link">↪ &nbsp; Log Out</a></div>
+        </aside>
+        <main class="app-main">
+            <header class="app-topbar">
+                <div><small>Applicant Workspace</small><strong id="topbar-name">Welcome back</strong></div>
+                <div class="app-avatar" id="user-avatar">J</div>
+            </header>
+            <div class="app-content">
+                <section class="app-welcome">
+                    <div>
+                        <h1>My Applications</h1>
+                        <p>Keep track of the opportunities you've applied for.</p>
+                    </div><a class="app-btn" href="find-jobs.html">Explore jobs →</a>
+                </section>
+                <section class="app-panel">
+                    <div class="app-filterbar"><input id="application-search"
+                            placeholder="Search position or company…"><select id="application-status">
+                            <option value="">All statuses</option>
+                            <option value="pending">Pending</option>
+                            <option value="reviewed">Reviewed</option>
+                            <option value="shortlisted">Shortlisted</option>
+                            <option value="rejected">Rejected</option>
+                            <option value="hired">Hired</option>
+                        </select></div>
+                    <div class="app-table-wrap">
+                        <table class="app-table">
+                            <thead>
+                                <tr>
+                                    <th>POSITION</th>
+                                    <th>COMPANY</th>
+                                    <th>DATE APPLIED</th>
+                                    <th>STATUS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="applications-list">
+                                <tr>
+                                    <td colspan="4">Loading applications…</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="applications-message" class="app-message"></div>
+                </section>
+                <section class="app-panel">
+                    <div class="app-panel-head">
+                        <h2>Scheduled Interviews</h2>
+                    </div>
+                    <div class="app-table-wrap">
+                        <table class="app-table">
+                            <thead>
+                                <tr>
+                                    <th>POSITION</th>
+                                    <th>DATE &amp; TIME</th>
+                                    <th>FORMAT &amp; DETAILS</th>
+                                    <th>STATUS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="applicant-interviews-list">
+                                <tr>
+                                    <td colspan="4">Loading interviews…</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="applicant-interviews-message" class="app-message"></div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="../../js/api.js"></script>
+    <script src="../../js/applicant.js"></script>
+</body>
+
+</html>

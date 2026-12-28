@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JobHub | Employer Dashboard</title>
+
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/applicant.css">
+    <link rel="stylesheet" href="../../css/employer.css">
+</head>
+
+<body class="app-body">
+
+<div class="app-shell">
+
+    <!-- Sidebar -->
+    <aside class="app-sidebar">
+
+        <a class="app-brand" href="../../index.html">
+            <span class="app-brand-mark">J</span>
+            JobHub
+        </a>
+
+        <div class="app-nav-label">EMPLOYER WORKSPACE</div>
+
+        <nav class="app-nav">
+
+            <a class="active" href="dashboard.html">
+                <span>⌂</span> Dashboard
+            </a>
+
+            <a href="post-job.html">
+                <span>＋</span> Post a Job
+            </a>
+
+            <a href="my-jobs.html">
+                <span>▤</span> My Jobs
+            </a>
+
+            <a href="applicants.html">
+                <span>♙</span> Applicants
+            </a>
+
+            <a href="interviews.html">
+                <span>▣</span> Interviews
+            </a>
+
+            <a href="company-profile.html">
+                <span>◉</span> Company Profile
+            </a>
+
+            <a href="settings.html">
+                <span>⚙</span> Settings
+            </a>
+
+            <a href="help.html">
+                <span>?</span> Help Center
+            </a>
+
+        </nav>
+
+        <div class="app-sidebar-bottom">
+
+            <a href="#" id="logout-link">
+                ↪ &nbsp; Log Out
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="app-main">
+
+        <header class="app-topbar">
+
+            <div>
+                <small>Employer Workspace</small>
+                <strong id="topbar-name">Welcome back</strong>
+            </div>
+
+            <div class="app-avatar" id="user-avatar">J</div>
+
+        </header>
+
+
+        <div class="app-content">
+
+            <!-- Welcome Section -->
+            <section class="app-welcome">
+
+                <div>
+                    <h1 id="welcome-title">
+                        Welcome back!
+                    </h1>
+
+                    <p>
+                        Manage your job listings and find the right candidates.
+                    </p>
+                </div>
+
+                <a class="app-btn" href="post-job.html">
+                    + Post a Job
+                </a>
+
+            </section>
+
+
+            <!-- Company Information -->
+            <section class="app-panel employer-company">
+
+                <div>
+                    <small>YOUR COMPANY</small>
+                    <h2 id="company-name">Loading company...</h2>
+                    <p id="company-description">
+                        Your company overview will appear here.
+                    </p>
+                </div>
+
+                <a class="app-btn app-btn-outline"
+                   href="company-profile.html">
+                    Edit Company Profile
+                </a>
+
+            </section>
+
+
+            <!-- Dashboard Statistics -->
+            <section class="app-stats">
+
+                <article class="app-stat">
+                    <div class="app-stat-top">
+                        Total Jobs
+                        <span class="app-stat-icon">▤</span>
+                    </div>
+
+                    <strong id="stat-total-jobs">—</strong>
+
+                    <small>All your job listings</small>
+                </article>
+
+
+                <article class="app-stat">
+                    <div class="app-stat-top">
+                        Open Jobs
+                        <span class="app-stat-icon">✓</span>
+                    </div>
+
+                    <strong id="stat-open-jobs">—</strong>
+
+                    <small>Currently accepting applications</small>
+                </article>
+
+
+                <article class="app-stat">
+                    <div class="app-stat-top">
+                        Total Applicants
+                        <span class="app-stat-icon">♙</span>
+                    </div>
+
+                    <strong id="stat-total-applications">—</strong>
+
+                    <small>Applications received</small>
+                </article>
+
+
+                <article class="app-stat">
+                    <div class="app-stat-top">
+                        Shortlisted
+                        <span class="app-stat-icon">✦</span>
+                    </div>
+
+                    <strong id="stat-shortlisted">—</strong>
+
+                    <small>Promising candidates</small>
+                </article>
+
+            </section>
+
+
+            <!-- Dashboard Content -->
+            <div class="app-grid-two">
+
+                <!-- Recent Applicants -->
+                <section class="app-panel">
+
+                    <div class="app-panel-head">
+
+                        <h2>Recent Applicants</h2>
+
+                        <a href="applicants.html">
+                            View All →
+                        </a>
+
+                    </div>
+
+                    <div class="app-table-wrap">
+
+                        <table class="app-table">
+
+                            <thead>
+                                <tr>
+                                    <th>APPLICANT</th>
+                                    <th>POSITION</th>
+                                    <th>STATUS</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="recent-applicants">
+
+                                <tr>
+                                    <td colspan="3">Loading...</td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div id="dashboard-message"
+                         class="app-message"
+                         aria-live="polite">
+                    </div>
+
+                </section>
+
+
+                <!-- Recent Jobs -->
+                <section class="app-panel">
+
+                    <div class="app-panel-head">
+
+                        <h2>Recent Job Posts</h2>
+
+                        <a href="my-jobs.html">
+                            View All →
+                        </a>
+
+                    </div>
+
+                    <div id="recent-jobs" class="app-job-list">
+
+                        <div class="app-empty">
+                            Loading jobs...
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="../../js/api.js"></script>
+<script src="../../js/employer.js"></script>
+
+</body>
+</html>
