@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,224 +14,218 @@
 
 <body class="app-body">
 
-<div class="app-shell">
+    <div class="app-shell">
 
-    <!-- Sidebar -->
-    <aside class="app-sidebar">
+        <!-- Sidebar -->
+        <aside class="app-sidebar">
 
-        <a class="app-brand" href="../../index.html">
-            <span class="app-brand-mark">JARC</span>
-            JobHub
-        </a>
+            <a class="app-brand" href="dashboard.html">
+                <span class="app-brand-mark">JARC</span>
 
-        <div class="app-nav-label">EMPLOYER WORKSPACE</div>
-
-        <nav class="app-nav">
-
-            <a href="dashboard.html">
-                <span>⌂</span> Dashboard
             </a>
 
-            <a href="post-job.html">
-                <span>＋</span> Post a Job
-            </a>
+            <div class="app-nav-label">EMPLOYER WORKSPACE</div>
 
-            <a class="active" href="my-jobs.html">
-                <span>▤</span> My Jobs
-            </a>
+            <nav class="app-nav">
 
-            <a href="applicants.html">
-                <span>♙</span> Applicants
-            </a>
-
-            <a href="interviews.html">
-                <span>▣</span> Interviews
-            </a>
-
-            <a href="company-profile.html">
-                <span>◉</span> Company Profile
-            </a>
-
-            <a href="settings.html">
-                <span>⚙</span> Settings
-            </a>
-
-            <a href="help.html">
-                <span>?</span> Help Center
-            </a>
-
-        </nav>
-
-        <div class="app-sidebar-bottom">
-
-            <a href="#" id="logout-link">
-                ↪ &nbsp; Log Out
-            </a>
-
-        </div>
-
-    </aside>
-
-    <!-- Main Content -->
-    <main class="app-main">
-
-        <header class="app-topbar">
-
-            <div>
-                <small>Employer Workspace</small>
-                <strong id="topbar-name">My Jobs</strong>
-            </div>
-
-            <div class="app-avatar" id="user-avatar">J</div>
-
-        </header>
-
-        <div class="app-content">
-
-            <!-- Page Heading -->
-            <section class="app-welcome">
-
-                <div>
-                    <h1>My Jobs</h1>
-
-                    <p>
-                        Manage your job listings and track applications
-                        from interested candidates.
-                    </p>
-                </div>
-
-                <a class="app-btn" href="post-job.html">
-                    + Post a Job
+                <a href="dashboard.html">
+                    <span>⌂</span> Dashboard
                 </a>
 
-            </section>
+                <a href="post-job.html">
+                    <span>＋</span> Post a Job
+                </a>
 
-            <!-- Job Statistics -->
-            <section class="app-stats">
+                <a class="active" href="my-jobs.html">
+                    <span>▤</span> My Jobs
+                </a>
 
-                <article class="app-stat">
-                    <div class="app-stat-top">
-                        Total Jobs
-                        <span class="app-stat-icon">▤</span>
-                    </div>
+                <a href="applicants.html">
+                    <span>♙</span> Applicants
+                </a>
 
-                    <strong id="my-total-jobs">0</strong>
+                <a href="interviews.html">
+                    <span>▣</span> Interviews
+                </a>
 
-                    <small>All job listings</small>
-                </article>
+                <a href="company-profile.html">
+                    <span>◉</span> Company Profile
+                </a>
 
-                <article class="app-stat">
-                    <div class="app-stat-top">
-                        Open Jobs
-                        <span class="app-stat-icon">✓</span>
-                    </div>
+                <a href="settings.html">
+                    <span>⚙</span> Settings
+                </a>
 
-                    <strong id="my-open-jobs">0</strong>
+                <a href="help.html">
+                    <span>?</span> Help Center
+                </a>
 
-                    <small>Accepting applications</small>
-                </article>
+            </nav>
 
-                <article class="app-stat">
-                    <div class="app-stat-top">
-                        Closed Jobs
-                        <span class="app-stat-icon">▣</span>
-                    </div>
+            <div class="app-sidebar-bottom">
 
-                    <strong id="my-closed-jobs">0</strong>
+                <a href="#" id="logout-link">
+                    ↪ &nbsp; Log Out
+                </a>
 
-                    <small>Not accepting applications</small>
-                </article>
+            </div>
 
-                <article class="app-stat">
-                    <div class="app-stat-top">
-                        Total Applications
-                        <span class="app-stat-icon">♙</span>
-                    </div>
+        </aside>
 
-                    <strong id="my-total-applications">0</strong>
+        <!-- Main Content -->
+        <main class="app-main">
 
-                    <small>Applications received</small>
-                </article>
+            <header class="app-topbar">
 
-            </section>
+                <div>
+                    <small>Employer Workspace</small>
+                    <strong id="topbar-name">My Jobs</strong>
+                </div>
 
-            <!-- Job Listings -->
-            <section class="app-panel">
+                <div class="app-avatar" id="user-avatar">J</div>
 
-                <div class="app-panel-head">
+            </header>
+
+            <div class="app-content">
+
+                <!-- Page Heading -->
+                <section class="app-welcome">
 
                     <div>
-                        <h2>Your Job Listings</h2>
+                        <h1>My Jobs</h1>
 
                         <p>
-                            View and manage all jobs posted by your company.
+                            Manage your job listings and track applications
+                            from interested candidates.
                         </p>
                     </div>
 
-                </div>
+                    <a class="app-btn" href="post-job.html">
+                        + Post a Job
+                    </a>
 
-                <!-- Search and Filter -->
-                <div class="my-jobs-toolbar">
+                </section>
 
-                    <input
-                        type="text"
-                        id="job-search"
-                        placeholder="Search job title or location..."
-                    >
+                <!-- Job Statistics -->
+                <section class="app-stats">
 
-                    <select id="job-status-filter">
-                        <option value="all">All Statuses</option>
-                        <option value="open">Open</option>
-                        <option value="closed">Closed</option>
-                        <option value="draft">Draft</option>
-                    </select>
+                    <article class="app-stat">
+                        <div class="app-stat-top">
+                            Total Jobs
+                            <span class="app-stat-icon">▤</span>
+                        </div>
 
-                </div>
+                        <strong id="my-total-jobs">0</strong>
 
-                <!-- Jobs Table -->
-                <div class="app-table-wrap">
+                        <small>All job listings</small>
+                    </article>
 
-                    <table class="app-table">
+                    <article class="app-stat">
+                        <div class="app-stat-top">
+                            Open Jobs
+                            <span class="app-stat-icon">✓</span>
+                        </div>
 
-                        <thead>
-                            <tr>
-                                <th>JOB TITLE</th>
-                                <th>LOCATION</th>
-                                <th>TYPE</th>
-                                <th>APPLICATIONS</th>
-                                <th>STATUS</th>
-                                <th>ACTION</th>
-                            </tr>
-                        </thead>
+                        <strong id="my-open-jobs">0</strong>
 
-                        <tbody id="my-jobs-list">
+                        <small>Accepting applications</small>
+                    </article>
 
-                            <tr>
-                                <td colspan="6">Loading your jobs...</td>
-                            </tr>
+                    <article class="app-stat">
+                        <div class="app-stat-top">
+                            Closed Jobs
+                            <span class="app-stat-icon">▣</span>
+                        </div>
 
-                        </tbody>
+                        <strong id="my-closed-jobs">0</strong>
 
-                    </table>
+                        <small>Not accepting applications</small>
+                    </article>
 
-                </div>
+                    <article class="app-stat">
+                        <div class="app-stat-top">
+                            Total Applications
+                            <span class="app-stat-icon">♙</span>
+                        </div>
 
-                <div
-                    id="my-jobs-message"
-                    class="app-message"
-                    aria-live="polite">
-                </div>
+                        <strong id="my-total-applications">0</strong>
 
-            </section>
+                        <small>Applications received</small>
+                    </article>
 
-        </div>
+                </section>
 
-    </main>
+                <!-- Job Listings -->
+                <section class="app-panel">
 
-</div>
+                    <div class="app-panel-head">
 
-<script src="../../js/api.js"></script>
-<script src="../../js/employer.js"></script>
+                        <div>
+                            <h2>Your Job Listings</h2>
+
+                            <p>
+                                View and manage all jobs posted by your company.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <!-- Search and Filter -->
+                    <div class="my-jobs-toolbar">
+
+                        <input type="text" id="job-search" placeholder="Search job title or location...">
+
+                        <select id="job-status-filter">
+                            <option value="all">All Statuses</option>
+                            <option value="open">Open</option>
+                            <option value="closed">Closed</option>
+                            <option value="draft">Draft</option>
+                        </select>
+
+                    </div>
+
+                    <!-- Jobs Table -->
+                    <div class="app-table-wrap">
+
+                        <table class="app-table">
+
+                            <thead>
+                                <tr>
+                                    <th>JOB TITLE</th>
+                                    <th>LOCATION</th>
+                                    <th>TYPE</th>
+                                    <th>APPLICATIONS</th>
+                                    <th>STATUS</th>
+                                    <th>ACTION</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="my-jobs-list">
+
+                                <tr>
+                                    <td colspan="6">Loading your jobs...</td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div id="my-jobs-message" class="app-message" aria-live="polite">
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="../../js/api.js"></script>
+    <script src="../../js/employer.js"></script>
 
 </body>
+
 </html>

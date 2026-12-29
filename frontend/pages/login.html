@@ -1,69 +1,58 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Login | JobHub</title>
-    <link rel="stylesheet" href="../css/style.css" />
-    <link rel="stylesheet" href="../css/forms.css" />
-  </head>
-  <body>
-    <main class="auth-page">
-      <aside class="auth-side">
-        <a class="brand" href="../index.html"
-          ><span class="brand-mark">JARC</span> JobHub</a
-        >
-        <div>
-          <span class="eyebrow">WELCOME BACK</span>
-          <h1>Your next chapter is still waiting.</h1>
-          <p>
-            Sign in to continue exploring opportunities and managing your
-            journey.
-          </p>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | JARC</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/forms.css" />
+</head>
+
+<body>
+  <main class="auth-page">
+    <aside class="auth-side">
+      <a class="brand" href="../index.html"><span class="brand-mark">JARC</span> </a>
+      <div>
+        <span class="eyebrow">WELCOME BACK</span>
+        <h1>Your next chapter is still waiting.</h1>
+        <p>
+          Sign in to continue exploring opportunities and managing your
+          journey.
+        </p>
+      </div>
+      <small>Good work. Better connections.</small>
+    </aside>
+    <section class="auth-main">
+      <form class="auth-box" id="login-form">
+        <h2>Welcome back</h2>
+        <p>Enter your details to sign in to your account.</p>
+        <div class="form-group">
+          <label for="email">Email address</label><input id="email" name="email" type="email"
+            placeholder="you@example.com" required />
         </div>
-        <small>Good work. Better connections.</small>
-      </aside>
-      <section class="auth-main">
-        <form class="auth-box" id="login-form">
-          <h2>Welcome back</h2>
-          <p>Enter your details to sign in to your account.</p>
-          <div class="form-group">
-            <label for="email">Email address</label
-            ><input
-              id="email"
-              name="email"
-              type="email"
-              placeholder="you@example.com"
-              required
-            />
-          </div>
-          <div class="form-group">
-            <label for="password">Password</label
-            ><input
-              id="password"
-              name="password"
-              type="password"
-              placeholder="Enter your password"
-              required
-            />
-          </div>
-          <p class="form-message" id="message" aria-live="polite"></p>
-          <button class="btn btn-primary" type="submit">
-            Sign in <span>→</span>
-          </button>
-          <div class="auth-switch">
-            <a href="forgot-password.html">Forgot password?</a>
-          </div>
-          <div class="auth-switch">
-            Don't have an account? <a href="register.html">Create one</a>
-          </div>
-          <div class="auth-switch">
-            <a href="../index.html">← Back to JobHub</a>
-          </div>
-        </form>
-      </section>
-    </main>
-    <script src="../js/api.js"></script>
-    <script src="../js/auth.js"></script>
-  </body>
+        <div class="form-group">
+          <label for="password">Password</label><input id="password" name="password" type="password"
+            placeholder="Enter your password" required />
+        </div>
+        <p class="form-message" id="message" aria-live="polite"></p>
+        <button class="btn btn-primary" type="submit">
+          Sign in <span>→</span>
+        </button>
+        <div class="auth-switch">
+          <a href="forgot-password.html">Forgot password?</a>
+        </div>
+        <div class="auth-switch">
+          Don't have an account? <a href="register.html">Create one</a>
+        </div>
+        <div class="auth-switch">
+          <a href="../index.html">← Back to JobHub</a>
+        </div>
+      </form>
+    </section>
+  </main>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+</body>
+
 </html>

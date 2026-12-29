@@ -1,151 +1,147 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JobHub | Interviews</title>
+    <title>JARC | Interviews</title>
     <link rel="stylesheet" href="../../css/style.css">
     <link rel="stylesheet" href="../../css/applicant.css">
     <link rel="stylesheet" href="../../css/employer.css">
 </head>
+
 <body class="app-body">
-<div class="app-shell">
-    <aside class="app-sidebar">
-        <a class="app-brand" href="../../index.html"><span class="app-brand-mark">JARC</span> JobHub</a>
-        <div class="app-nav-label">EMPLOYER WORKSPACE</div>
-        <nav class="app-nav">
-            <a href="dashboard.html"><span>⌂</span> Dashboard</a>
-            <a href="post-job.html"><span>＋</span> Post a Job</a>
-            <a href="my-jobs.html"><span>▤</span> My Jobs</a>
-            <a href="applicants.html"><span>♙</span> Applicants</a>
-            <a class="active" href="interviews.html"><span>▣</span> Interviews</a>
-            <a href="company-profile.html"><span>◉</span> Company Profile</a>
-            <a href="settings.html"><span>⚙</span> Settings</a>
-            <a href="help.html"><span>?</span> Help Center</a>
-        </nav>
-        <div class="app-sidebar-bottom">
-            <a href="#" id="logout-link">↪ &nbsp; Log Out</a>
-        </div>
-    </aside>
-
-    <main class="app-main">
-        <header class="app-topbar">
-            <div>
-                <small>Employer Workspace</small>
-                <strong id="topbar-name">Interviews</strong>
+    <div class="app-shell">
+        <aside class="app-sidebar">
+            <a class="app-brand" href="dashboard.html"><span class="app-brand-mark">JARC</span></a>
+            <div class="app-nav-label">EMPLOYER WORKSPACE</div>
+            <nav class="app-nav">
+                <a href="dashboard.html"><span>⌂</span> Dashboard</a>
+                <a href="post-job.html"><span>＋</span> Post a Job</a>
+                <a href="my-jobs.html"><span>▤</span> My Jobs</a>
+                <a href="applicants.html"><span>♙</span> Applicants</a>
+                <a class="active" href="interviews.html"><span>▣</span> Interviews</a>
+                <a href="company-profile.html"><span>◉</span> Company Profile</a>
+                <a href="settings.html"><span>⚙</span> Settings</a>
+                <a href="help.html"><span>?</span> Help Center</a>
+            </nav>
+            <div class="app-sidebar-bottom">
+                <a href="#" id="logout-link">↪ &nbsp; Log Out</a>
             </div>
-            <div class="app-avatar" id="user-avatar">J</div>
-        </header>
+        </aside>
 
-        <div class="app-content">
-            <section class="app-welcome">
+        <main class="app-main">
+            <header class="app-topbar">
                 <div>
-                    <h1>Interviews</h1>
-                    <p>Schedule and manage interviews with candidates across your open roles.</p>
+                    <small>Employer Workspace</small>
+                    <strong id="topbar-name">Interviews</strong>
                 </div>
-                <a class="app-btn" href="applicants.html">Review Applicants →</a>
-            </section>
+                <div class="app-avatar" id="user-avatar">J</div>
+            </header>
 
-            <section class="app-panel">
-                <div class="app-panel-head">
+            <div class="app-content">
+                <section class="app-welcome">
                     <div>
-                        <h2>Schedule an Interview</h2>
-                        <p>Select a candidate application and set the date, format, and details.</p>
+                        <h1>Interviews</h1>
+                        <p>Schedule and manage interviews with candidates across your open roles.</p>
                     </div>
-                </div>
+                    <a class="app-btn" href="applicants.html">Review Applicants →</a>
+                </section>
 
-                <form id="schedule-interview-form" class="app-form">
-                    <label>
-                        Candidate Application
-                        <select id="interview-application" name="application_id" required>
-                            <option value="">Loading candidate applications...</option>
-                        </select>
-                    </label>
-
-                    <label>
-                        Date &amp; Time
-                        <input type="datetime-local" id="interview-datetime" name="scheduled_at" required>
-                    </label>
-
-                    <label>
-                        Interview Format
-                        <select id="interview-type" name="interview_type" required>
-                            <option value="video">Video Call</option>
-                            <option value="phone">Phone Screen</option>
-                            <option value="in_person">In-Person</option>
-                        </select>
-                    </label>
-
-                    <label>
-                        Meeting Link / Location
-                        <input
-                            type="text"
-                            id="interview-location"
-                            name="location_or_link"
-                            maxlength="500"
-                            placeholder="https://meet.example.com/room or Office Room 204"
-                        >
-                    </label>
-
-                    <label>
-                        Notes (optional)
-                        <textarea
-                            id="interview-notes"
-                            name="notes"
-                            rows="3"
-                            placeholder="Share agenda, interviewer names, or preparation tips..."
-                        ></textarea>
-                    </label>
-
-                    <p id="schedule-interview-message" class="app-message" aria-live="polite"></p>
-
-                    <button type="submit" class="app-btn">Schedule Interview</button>
-                </form>
-            </section>
-
-            <section class="app-panel">
-                <div class="app-panel-head">
-                    <div>
-                        <h2>Scheduled Interviews</h2>
-                        <p>Track upcoming, completed, and cancelled interviews.</p>
+                <section class="app-panel">
+                    <div class="app-panel-head">
+                        <div>
+                            <h2>Schedule an Interview</h2>
+                            <p>Select a candidate application and set the date, format, and details.</p>
+                        </div>
                     </div>
-                </div>
 
-                <div class="my-jobs-toolbar">
-                    <input type="text" id="interview-search" placeholder="Search candidate or job title...">
-                    <select id="interview-status-filter">
-                        <option value="all">All Statuses</option>
-                        <option value="scheduled">Scheduled</option>
-                        <option value="completed">Completed</option>
-                        <option value="cancelled">Cancelled</option>
-                    </select>
-                </div>
+                    <form id="schedule-interview-form" class="app-form">
+                        <label>
+                            Candidate Application
+                            <select id="interview-application" name="application_id" required>
+                                <option value="">Loading candidate applications...</option>
+                            </select>
+                        </label>
 
-                <div class="app-table-wrap">
-                    <table class="app-table">
-                        <thead>
-                            <tr>
-                                <th>CANDIDATE</th>
-                                <th>JOB TITLE</th>
-                                <th>DATE &amp; TIME</th>
-                                <th>FORMAT &amp; DETAILS</th>
-                                <th>STATUS</th>
-                                <th>ACTION</th>
-                            </tr>
-                        </thead>
-                        <tbody id="interviews-list">
-                            <tr><td colspan="6">Loading interviews...</td></tr>
-                        </tbody>
-                    </table>
-                </div>
+                        <label>
+                            Date &amp; Time
+                            <input type="datetime-local" id="interview-datetime" name="scheduled_at" required>
+                        </label>
 
-                <div id="interviews-message" class="app-message" aria-live="polite"></div>
-            </section>
-        </div>
-    </main>
-</div>
+                        <label>
+                            Interview Format
+                            <select id="interview-type" name="interview_type" required>
+                                <option value="video">Video Call</option>
+                                <option value="phone">Phone Screen</option>
+                                <option value="in_person">In-Person</option>
+                            </select>
+                        </label>
 
-<script src="../../js/api.js"></script>
-<script src="../../js/employer.js"></script>
+                        <label>
+                            Meeting Link / Location
+                            <input type="text" id="interview-location" name="location_or_link" maxlength="500"
+                                placeholder="https://meet.example.com/room or Office Room 204">
+                        </label>
+
+                        <label>
+                            Notes (optional)
+                            <textarea id="interview-notes" name="notes" rows="3"
+                                placeholder="Share agenda, interviewer names, or preparation tips..."></textarea>
+                        </label>
+
+                        <p id="schedule-interview-message" class="app-message" aria-live="polite"></p>
+
+                        <button type="submit" class="app-btn">Schedule Interview</button>
+                    </form>
+                </section>
+
+                <section class="app-panel">
+                    <div class="app-panel-head">
+                        <div>
+                            <h2>Scheduled Interviews</h2>
+                            <p>Track upcoming, completed, and cancelled interviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="my-jobs-toolbar">
+                        <input type="text" id="interview-search" placeholder="Search candidate or job title...">
+                        <select id="interview-status-filter">
+                            <option value="all">All Statuses</option>
+                            <option value="scheduled">Scheduled</option>
+                            <option value="completed">Completed</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+
+                    <div class="app-table-wrap">
+                        <table class="app-table">
+                            <thead>
+                                <tr>
+                                    <th>CANDIDATE</th>
+                                    <th>JOB TITLE</th>
+                                    <th>DATE &amp; TIME</th>
+                                    <th>FORMAT &amp; DETAILS</th>
+                                    <th>STATUS</th>
+                                    <th>ACTION</th>
+                                </tr>
+                            </thead>
+                            <tbody id="interviews-list">
+                                <tr>
+                                    <td colspan="6">Loading interviews...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div id="interviews-message" class="app-message" aria-live="polite"></div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="../../js/api.js"></script>
+    <script src="../../js/employer.js"></script>
 </body>
+
 </html>

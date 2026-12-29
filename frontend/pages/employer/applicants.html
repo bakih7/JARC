@@ -1,110 +1,116 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JobHub | Applicants</title>
+    <title>JARC | Applicants</title>
     <link rel="stylesheet" href="../../css/style.css">
     <link rel="stylesheet" href="../../css/applicant.css">
     <link rel="stylesheet" href="../../css/employer.css">
 </head>
+
 <body class="app-body">
-<div class="app-shell">
-    <aside class="app-sidebar">
-        <a class="app-brand" href="../../index.html"><span class="app-brand-mark">JARC</span> JobHub</a>
-        <div class="app-nav-label">EMPLOYER WORKSPACE</div>
-        <nav class="app-nav">
-            <a href="dashboard.html"><span>⌂</span> Dashboard</a>
-            <a href="post-job.html"><span>＋</span> Post a Job</a>
-            <a href="my-jobs.html"><span>▤</span> My Jobs</a>
-            <a class="active" href="applicants.html"><span>♙</span> Applicants</a>
-            <a href="interviews.html"><span>▣</span> Interviews</a>
-            <a href="company-profile.html"><span>◉</span> Company Profile</a>
-            <a href="settings.html"><span>⚙</span> Settings</a>
-            <a href="help.html"><span>?</span> Help Center</a>
-        </nav>
-        <div class="app-sidebar-bottom">
-            <a href="#" id="logout-link">↪ &nbsp; Log Out</a>
-        </div>
-    </aside>
-
-    <main class="app-main">
-        <header class="app-topbar">
-            <div>
-                <small>Employer Workspace</small>
-                <strong id="topbar-name">Applicants</strong>
+    <div class="app-shell">
+        <aside class="app-sidebar">
+            <a class="app-brand" href="dashboard.html"><span class="app-brand-mark">JARC</span></a>
+            <div class="app-nav-label">EMPLOYER WORKSPACE</div>
+            <nav class="app-nav">
+                <a href="dashboard.html"><span>⌂</span> Dashboard</a>
+                <a href="post-job.html"><span>＋</span> Post a Job</a>
+                <a href="my-jobs.html"><span>▤</span> My Jobs</a>
+                <a class="active" href="applicants.html"><span>♙</span> Applicants</a>
+                <a href="interviews.html"><span>▣</span> Interviews</a>
+                <a href="company-profile.html"><span>◉</span> Company Profile</a>
+                <a href="settings.html"><span>⚙</span> Settings</a>
+                <a href="help.html"><span>?</span> Help Center</a>
+            </nav>
+            <div class="app-sidebar-bottom">
+                <a href="#" id="logout-link">↪ &nbsp; Log Out</a>
             </div>
-            <div class="app-avatar" id="user-avatar">J</div>
-        </header>
+        </aside>
 
-        <div class="app-content">
-            <section class="app-welcome">
+        <main class="app-main">
+            <header class="app-topbar">
                 <div>
-                    <h1>Applicants</h1>
-                    <p>Review candidates who applied to your job listings and update their status.</p>
+                    <small>Employer Workspace</small>
+                    <strong id="topbar-name">Applicants</strong>
                 </div>
-                <a class="app-btn" href="my-jobs.html">View My Jobs</a>
-            </section>
+                <div class="app-avatar" id="user-avatar">J</div>
+            </header>
 
-            <section class="app-panel">
-                <div class="app-panel-head">
+            <div class="app-content">
+                <section class="app-welcome">
                     <div>
-                        <h2>Candidate Applications</h2>
-                        <p>Filter by candidate, job title, or application status.</p>
+                        <h1>Applicants</h1>
+                        <p>Review candidates who applied to your job listings and update their status.</p>
                     </div>
-                </div>
+                    <a class="app-btn" href="my-jobs.html">View My Jobs</a>
+                </section>
 
-                <div class="my-jobs-toolbar">
-                    <input type="text" id="applicant-search" placeholder="Search candidate or job title...">
-                    <select id="applicant-status-filter">
-                        <option value="all">All Statuses</option>
-                        <option value="pending">Pending</option>
-                        <option value="reviewed">Reviewed</option>
-                        <option value="shortlisted">Shortlisted</option>
-                        <option value="rejected">Rejected</option>
-                        <option value="hired">Hired</option>
-                    </select>
-                </div>
+                <section class="app-panel">
+                    <div class="app-panel-head">
+                        <div>
+                            <h2>Candidate Applications</h2>
+                            <p>Filter by candidate, job title, or application status.</p>
+                        </div>
+                    </div>
 
-                <div class="app-table-wrap">
-                    <table class="app-table">
-                        <thead>
-                            <tr>
-                                <th>CANDIDATE</th>
-                                <th>JOB TITLE</th>
-                                <th>APPLIED</th>
-                                <th>STATUS</th>
-                                <th>ACTION</th>
-                            </tr>
-                        </thead>
-                        <tbody id="applicants-list">
-                            <tr><td colspan="5">Loading applicants...</td></tr>
-                        </tbody>
-                    </table>
-                </div>
+                    <div class="my-jobs-toolbar">
+                        <input type="text" id="applicant-search" placeholder="Search candidate or job title...">
+                        <select id="applicant-status-filter">
+                            <option value="all">All Statuses</option>
+                            <option value="pending">Pending</option>
+                            <option value="reviewed">Reviewed</option>
+                            <option value="shortlisted">Shortlisted</option>
+                            <option value="rejected">Rejected</option>
+                            <option value="hired">Hired</option>
+                        </select>
+                    </div>
 
-                <div id="applicants-message" class="app-message" aria-live="polite"></div>
-            </section>
-        </div>
-    </main>
-</div>
+                    <div class="app-table-wrap">
+                        <table class="app-table">
+                            <thead>
+                                <tr>
+                                    <th>CANDIDATE</th>
+                                    <th>JOB TITLE</th>
+                                    <th>APPLIED</th>
+                                    <th>STATUS</th>
+                                    <th>ACTION</th>
+                                </tr>
+                            </thead>
+                            <tbody id="applicants-list">
+                                <tr>
+                                    <td colspan="5">Loading applicants...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
 
-<div id="applicant-detail-modal" class="app-modal-backdrop" hidden>
-    <div class="app-modal" role="dialog" aria-modal="true" aria-labelledby="applicant-detail-name">
-        <div class="app-modal-head">
-            <div>
-                <small id="applicant-detail-job">Application Details</small>
-                <h2 id="applicant-detail-name">Loading candidate...</h2>
+                    <div id="applicants-message" class="app-message" aria-live="polite"></div>
+                </section>
             </div>
-            <button type="button" id="applicant-modal-close" class="app-modal-close" aria-label="Close applicant details">✕</button>
-        </div>
-        <div id="applicant-detail-body" class="app-modal-body">
-            <p class="app-message">Loading applicant details...</p>
+        </main>
+    </div>
+
+    <div id="applicant-detail-modal" class="app-modal-backdrop" hidden>
+        <div class="app-modal" role="dialog" aria-modal="true" aria-labelledby="applicant-detail-name">
+            <div class="app-modal-head">
+                <div>
+                    <small id="applicant-detail-job">Application Details</small>
+                    <h2 id="applicant-detail-name">Loading candidate...</h2>
+                </div>
+                <button type="button" id="applicant-modal-close" class="app-modal-close"
+                    aria-label="Close applicant details">✕</button>
+            </div>
+            <div id="applicant-detail-body" class="app-modal-body">
+                <p class="app-message">Loading applicant details...</p>
+            </div>
         </div>
     </div>
-</div>
 
-<script src="../../js/api.js"></script>
-<script src="../../js/employer.js"></script>
+    <script src="../../js/api.js"></script>
+    <script src="../../js/employer.js"></script>
 </body>
+
 </html>
