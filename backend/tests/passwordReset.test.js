@@ -182,14 +182,13 @@ describe('Password Reset System (all 15 security & functional scenarios)', () =>
         return match ? match[1] : null;
     }
 
-    it('1 & 2. Existing and non-existing emails return identical generic response; only existing receives email with hashed token stored', async () => {
+    it('1 & 2. Existing email sends reset link; non-existing email returns 404 without sending email', async () => {
         const existingRes = await fetch(`${baseUrl}/api/auth/forgot-password`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ email: 'alice@example.com' })
         });
         assert.equal(existingRes.status, 200);
-        const existingData = await existingRes.json();
 
         assert.equal(sentEmails.length, 1);
         assert.equal(tokensTable.length, 1);
@@ -206,10 +205,10 @@ describe('Password Reset System (all 15 security & functional scenarios)', () =>
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ email: 'nobody@example.com' })
         });
-        assert.equal(missingRes.status, 200);
+        assert.equal(missingRes.status, 404);
         const missingData = await missingRes.json();
 
-        assert.equal(existingData.message, missingData.message);
+        assert.equal(missingData.message, 'No account found with that email');
         assert.equal(sentEmails.length, 1);
         assert.equal(tokensTable.length, 1);
     });

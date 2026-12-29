@@ -6,8 +6,8 @@ const emailService = require('./email.service');
 
 const BCRYPT_ROUNDS = 12;
 const DEFAULT_RESET_EXPIRY_MINUTES = 5;
-const GENERIC_FORGOT_MESSAGE =
-    'If an account with that email exists, password reset instructions have been sent.';
+const SUCCESS_FORGOT_MESSAGE =
+    'Password reset instructions have been sent to your email.';
 
 function getResetExpiryMinutes() {
     const parsed = Number.parseInt(process.env.PASSWORD_RESET_EXPIRY || '', 10);
@@ -63,7 +63,9 @@ async function requestPasswordReset({ email }) {
     );
 
     if (!users.length) {
-        return { message: GENERIC_FORGOT_MESSAGE };
+        const error = new Error('No account found with that email');
+        error.status = 404;
+        throw error;
     }
 
     const user = users[0];
@@ -99,7 +101,7 @@ async function requestPasswordReset({ email }) {
         connection.release();
     }
 
-    return { message: GENERIC_FORGOT_MESSAGE };
+    return { message: SUCCESS_FORGOT_MESSAGE };
 }
 
 async function resetPassword({ token, newPassword, confirmPassword }) {
