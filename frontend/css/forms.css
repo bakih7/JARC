@@ -4,6 +4,7 @@
   grid-template-columns: 1fr 1fr;
   background: #f8f8f3;
 }
+
 .auth-side {
   background: #174b3c;
   color: white;
@@ -12,52 +13,70 @@
   flex-direction: column;
   justify-content: space-between;
 }
+
 .auth-side .brand {
   color: white;
 }
+
 .auth-side .brand-mark {
   background: #ffffff20;
 }
+
 .auth-side h1 {
   font: 800 clamp(36px, 4vw, 55px)/1.13 Manrope;
   max-width: 470px;
   letter-spacing: -2px;
 }
+
+.eyebrow {
+  font-size: 20px;
+  font-weight: bold;
+  color: #302c2c;
+}
+
 .auth-side p {
   color: #d0ded4;
   line-height: 1.8;
   max-width: 400px;
 }
+
 .auth-side small {
   color: #b6c9bb;
 }
+
 .auth-main {
   display: grid;
   place-items: center;
   padding: 35px 7%;
 }
+
 .auth-box {
   width: 100%;
   max-width: 420px;
 }
+
 .auth-box h2 {
   font: 800 29px Manrope;
   margin: 0 0 8px;
 }
-.auth-box > p {
+
+.auth-box>p {
   font-size: 13px;
   color: #78847b;
   margin: 0 0 27px;
 }
+
 .form-group {
   margin-bottom: 17px;
 }
+
 .form-group label {
   display: block;
   font-size: 12px;
   font-weight: 700;
   margin-bottom: 8px;
 }
+
 .form-group input,
 .form-group select,
 .form-group textarea {
@@ -69,35 +88,42 @@
   font: 13px "DM Sans";
   outline: none;
 }
+
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
   border-color: #54816a;
   box-shadow: 0 0 0 3px #54816a18;
 }
+
 .auth-box .btn {
   width: 100%;
   margin-top: 6px;
 }
+
 .form-message {
   font-size: 12px;
   margin: 12px 0;
   color: #a33;
 }
+
 .auth-switch {
   text-align: center;
   font-size: 12px;
   color: #778279;
   margin-top: 20px;
 }
+
 .auth-switch a {
   color: #174b3c;
   font-weight: 700;
 }
+
 .role-choice {
   display: flex;
   gap: 10px;
 }
+
 .role-choice label {
   flex: 1;
   border: 1px solid #dfe6df;
@@ -108,27 +134,33 @@
   font-weight: 500;
   cursor: pointer;
 }
+
 .role-choice input {
   accent-color: #174b3c;
 }
+
 .page-header {
   padding: 50px 8% 35px;
   background: #eff3ed;
 }
+
 .page-header h1 {
   font: 800 38px Manrope;
   margin: 10px 0;
 }
+
 .page-header p {
   color: #78847b;
   font-size: 14px;
 }
+
 .jobs-layout {
   padding: 35px 8% 80px;
   display: grid;
   grid-template-columns: 245px 1fr;
   gap: 25px;
 }
+
 .filter-panel,
 .results-panel {
   background: white;
@@ -136,16 +168,19 @@
   border-radius: 14px;
   padding: 22px;
 }
+
 .filter-panel h3 {
   font: 700 16px Manrope;
   margin: 0 0 20px;
 }
+
 .filter-panel label {
   font-size: 12px;
   display: block;
   font-weight: 600;
   margin: 15px 0 7px;
 }
+
 .filter-panel input,
 .filter-panel select {
   width: 100%;
@@ -155,30 +190,36 @@
   background: white;
   font: 12px "DM Sans";
 }
+
 .results-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 17px;
 }
+
 .results-top strong {
   font: 700 16px Manrope;
 }
+
 .job-result {
   border: 1px solid #e8ece8;
   border-radius: 12px;
   padding: 19px;
   margin-bottom: 13px;
 }
+
 .job-result h3 {
   font: 700 16px Manrope;
   margin: 10px 0 6px;
 }
+
 .job-result p {
   font-size: 12px;
   color: #78847b;
   line-height: 1.6;
 }
+
 .job-result .result-meta {
   display: flex;
   gap: 18px;
@@ -186,29 +227,35 @@
   font-size: 11px;
   color: #78847b;
 }
+
 .job-result .btn {
   margin-top: 13px;
   padding: 10px 14px;
   font-size: 12px;
 }
+
 .empty-state {
   padding: 35px;
   text-align: center;
   color: #78847b;
   font-size: 13px;
 }
+
 .loading {
   color: #78847b;
   font-size: 13px;
 }
+
 .password-field {
   position: relative;
   display: flex;
   align-items: center;
 }
+
 .password-field input {
   padding-right: 64px;
 }
+
 .toggle-password-btn {
   position: absolute;
   right: 10px;
@@ -220,40 +267,50 @@
   cursor: pointer;
   padding: 4px 6px;
 }
+
 .form-hint {
   display: block;
   margin-top: 6px;
   font-size: 11px;
   color: #6c7870;
 }
+
 .form-message.is-success {
   color: #174b3c;
 }
+
 .form-message.is-error {
   color: #a33;
 }
+
 .auth-box .btn:disabled {
   opacity: 0.65;
   cursor: not-allowed;
 }
+
 @media (max-width: 700px) {
   .auth-page {
     grid-template-columns: 1fr;
   }
+
   .auth-side {
     display: none;
   }
+
   .auth-main {
     min-height: 100vh;
     padding: 30px 7%;
   }
+
   .jobs-layout {
     grid-template-columns: 1fr;
     padding: 25px 5%;
   }
+
   .page-header {
     padding: 35px 5%;
   }
+
   .page-header h1 {
     font-size: 31px;
   }

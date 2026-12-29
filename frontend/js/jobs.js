@@ -12,7 +12,7 @@ function readableType(type) {
 }
 
 async function loadJobs() {
-  resultsContainer.textContent = 'Loading jobs from JobHub...';
+  resultsContainer.textContent = 'Loading jobs from JARC...';
   countLabel.textContent = '';
   const query = new URLSearchParams();
   if (titleInput.value.trim()) query.set('title', titleInput.value.trim());

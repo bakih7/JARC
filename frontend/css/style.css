@@ -126,7 +126,7 @@ a {
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
-  color: #64806e;
+  color: black;
 }
 
 .hero h1 {
@@ -144,7 +144,7 @@ a {
 
 .hero-copy>p {
   max-width: 500px;
-  color: #4f5c54;
+  color: black;
   font-size: 16px;
   line-height: 1.8;
 }
@@ -181,7 +181,8 @@ a {
 
 .hero-note {
   font-size: 12px;
-  color: #4f5c54;
+  color: green;
+  font-weight: bold;
   margin-top: 25px;
   display: flex;
   align-items: center;

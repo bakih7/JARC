@@ -13,7 +13,7 @@ async function apiRequest(endpoint, options = {}) {
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const response = await fetch(`${API_BASE_URL}${endpoint.replace(/^\/+/, '')}`,{
+  const response = await fetch(`${API_BASE_URL}${endpoint.replace(/^\/+/, '')}`, {
     ...options,
     headers
   });
