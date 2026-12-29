@@ -1,4 +1,5 @@
 const authService = require('./auth.service');
+const passwordResetService = require('./passwordReset.service');
 
 async function register(req, res, next) {
     try {
@@ -20,7 +21,7 @@ async function login(req, res, next) {
 
 async function forgotPassword(req, res, next) {
     try {
-        const result = await authService.requestPasswordReset(req.body);
+        const result = await passwordResetService.requestPasswordReset(req.body);
         res.status(200).json(result);
     } catch (error) {
         next(error);
@@ -29,7 +30,7 @@ async function forgotPassword(req, res, next) {
 
 async function resetPassword(req, res, next) {
     try {
-        const result = await authService.resetPassword(req.body);
+        const result = await passwordResetService.resetPassword(req.body);
         res.status(200).json(result);
     } catch (error) {
         next(error);

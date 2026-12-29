@@ -77,39 +77,76 @@ if (registerForm) {
   });
 }
 
+function setFormMessage(el, text, type = '') {
+  if (!el) return;
+  el.textContent = text;
+  el.classList.remove('is-success', 'is-error');
+  if (type === 'success') el.classList.add('is-success');
+  if (type === 'error') el.classList.add('is-error');
+}
+
+function validateStrongPassword(password) {
+  if (password.length < 8) return 'Password must be at least 8 characters long.';
+  if (!/[A-Z]/.test(password)) return 'Password must include at least one uppercase letter.';
+  if (!/[a-z]/.test(password)) return 'Password must include at least one lowercase letter.';
+  if (!/[0-9]/.test(password)) return 'Password must include at least one number.';
+  if (!/[^A-Za-z0-9]/.test(password)) return 'Password must include at least one special character.';
+  return null;
+}
+
+document.querySelectorAll('[data-toggle-password]').forEach((button) => {
+  button.addEventListener('click', () => {
+    const targetId = button.getAttribute('data-toggle-password');
+    const input = document.getElementById(targetId);
+    if (!input) return;
+    const isPassword = input.type === 'password';
+    input.type = isPassword ? 'text' : 'password';
+    button.textContent = isPassword ? 'Hide' : 'Show';
+    button.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+  });
+});
+
 // FORGOT PASSWORD
 if (forgotPasswordForm) {
   forgotPasswordForm.addEventListener('submit', async (event) => {
     event.preventDefault();
 
     const message = document.querySelector('#message');
-    const resetLinkBox = document.querySelector('#reset-link-box');
-    message.textContent = 'Generating reset instructions...';
-    if (resetLinkBox) {
-      resetLinkBox.hidden = true;
-      resetLinkBox.innerHTML = '';
+    const submitBtn = forgotPasswordForm.querySelector('button[type="submit"]');
+    const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+    const form = new FormData(forgotPasswordForm);
+    const email = String(form.get('email') || '').trim();
+
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setFormMessage(message, 'Please enter a valid email address.', 'error');
+      return;
+    }
+
+    setFormMessage(message, 'Sending reset instructions...');
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending reset link...';
     }
 
     try {
-      const form = new FormData(forgotPasswordForm);
       const result = await apiRequest('/auth/forgot-password', {
         method: 'POST',
-        body: JSON.stringify({
-          email: form.get('email')
-        })
+        body: JSON.stringify({ email })
       });
 
-      message.textContent = result.message || 'Check your email for reset instructions.';
-
-      if (result.reset_token && resetLinkBox) {
-        const link = document.createElement('a');
-        link.href = `reset-password.html?token=${encodeURIComponent(result.reset_token)}`;
-        link.textContent = 'Continue to reset password →';
-        resetLinkBox.appendChild(link);
-        resetLinkBox.hidden = false;
-      }
+      setFormMessage(
+        message,
+        result.message || 'If an account with that email exists, password reset instructions have been sent.',
+        'success'
+      );
+      forgotPasswordForm.reset();
     } catch (error) {
-      message.textContent = error.message;
+      setFormMessage(message, error.message, 'error');
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnHtml;
+      }
     }
   });
 }
@@ -126,31 +163,58 @@ if (resetPasswordForm) {
     event.preventDefault();
 
     const message = document.querySelector('#message');
+    const submitBtn = resetPasswordForm.querySelector('button[type="submit"]');
+    const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
     const form = new FormData(resetPasswordForm);
     const token = String(form.get('token') || '').trim();
-    const newPassword = String(form.get('new_password') || '');
-    const confirmPassword = String(form.get('confirm_password') || '');
+    const newPassword = String(form.get('newPassword') || '');
+    const confirmPassword = String(form.get('confirmPassword') || '');
 
-    if (newPassword !== confirmPassword) {
-      message.textContent = 'New passwords do not match.';
+    if (!token) {
+      setFormMessage(message, 'Reset token is required.', 'error');
       return;
     }
 
-    message.textContent = 'Updating your password...';
+    const strengthError = validateStrongPassword(newPassword);
+    if (strengthError) {
+      setFormMessage(message, strengthError, 'error');
+      return;
+    }
+
+    if (newPassword !== confirmPassword) {
+      setFormMessage(message, 'New passwords do not match.', 'error');
+      return;
+    }
+
+    setFormMessage(message, 'Updating your password...');
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Updating password...';
+    }
 
     try {
       const result = await apiRequest('/auth/reset-password', {
         method: 'POST',
         body: JSON.stringify({
           token,
-          new_password: newPassword
+          newPassword,
+          confirmPassword
         })
       });
 
-      message.textContent = result.message || 'Password reset successfully. You can now sign in.';
+      setFormMessage(
+        message,
+        result.message || 'Password has been reset successfully. You can now sign in.',
+        'success'
+      );
       resetPasswordForm.reset();
     } catch (error) {
-      message.textContent = error.message;
+      setFormMessage(message, error.message, 'error');
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnHtml;
+      }
     }
   });
 }

@@ -4,6 +4,11 @@ const { body, validationResult } = require('express-validator');
 const authenticate = require('../../middleware/authenticate');
 const authorize = require('../../middleware/authorize');
 const {
+    forgotPasswordLimiter,
+    resetPasswordLimiter
+} = require('../../middleware/rateLimiter');
+const { validatePasswordStrength } = require('./passwordReset.service');
+const {
     register,
     login,
     forgotPassword,
@@ -50,8 +55,12 @@ router.post(
 
 router.post(
     '/forgot-password',
+    forgotPasswordLimiter,
     [
-        body('email').isEmail().withMessage('Enter a valid email')
+        body('email')
+            .trim()
+            .isEmail()
+            .withMessage('Enter a valid email')
     ],
     validateRequest,
     forgotPassword
@@ -59,9 +68,28 @@ router.post(
 
 router.post(
     '/reset-password',
+    resetPasswordLimiter,
     [
         body('token').trim().notEmpty().withMessage('Reset token is required'),
-        body('new_password').isLength({ min: 8 }).withMessage('New password must be at least 8 characters')
+        body('newPassword')
+            .notEmpty()
+            .withMessage('New password is required')
+            .custom((value) => {
+                const strengthError = validatePasswordStrength(value);
+                if (strengthError) {
+                    throw new Error(strengthError);
+                }
+                return true;
+            }),
+        body('confirmPassword')
+            .notEmpty()
+            .withMessage('Password confirmation is required')
+            .custom((value, { req }) => {
+                if (value !== req.body.newPassword) {
+                    throw new Error('New password and confirmation do not match');
+                }
+                return true;
+            })
     ],
     validateRequest,
     resetPassword

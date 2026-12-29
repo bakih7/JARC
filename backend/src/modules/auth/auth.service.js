@@ -1,4 +1,3 @@
-const crypto = require('crypto');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 const { pool } = require('../../config/database');
@@ -88,97 +87,6 @@ async function loginUser({ email, password }) {
     };
 }
 
-async function requestPasswordReset({ email }) {
-    const cleanEmail = String(email || '').trim().toLowerCase();
-    const [users] = await pool.execute(
-        'SELECT id, email, full_name FROM users WHERE email = ?',
-        [cleanEmail]
-    );
-
-    const response = {
-        message: 'If an account with that email exists, password reset instructions have been generated.'
-    };
-
-    if (!users.length) {
-        return response;
-    }
-
-    const user = users[0];
-    const rawToken = crypto.randomBytes(32).toString('hex');
-    const tokenHash = crypto.createHash('sha256').update(rawToken).digest('hex');
-
-    const connection = await pool.getConnection();
-    try {
-        await connection.beginTransaction();
-        await connection.execute(
-            'UPDATE password_resets SET used_at = NOW() WHERE user_id = ? AND used_at IS NULL',
-            [user.id]
-        );
-        await connection.execute(
-            `INSERT INTO password_resets (user_id, token_hash, expires_at)
-             VALUES (?, ?, DATE_ADD(NOW(), INTERVAL 30 MINUTE))`,
-            [user.id, tokenHash]
-        );
-        await connection.commit();
-    } catch (error) {
-        await connection.rollback();
-        throw error;
-    } finally {
-        connection.release();
-    }
-
-    console.log(`Password reset requested for ${user.email}. Token: ${rawToken}`);
-
-    if (process.env.NODE_ENV !== 'production') {
-        response.reset_token = rawToken;
-    }
-
-    return response;
-}
-
-async function resetPassword({ token, new_password }) {
-    const cleanToken = String(token || '').trim();
-    const tokenHash = crypto.createHash('sha256').update(cleanToken).digest('hex');
-
-    const [rows] = await pool.execute(
-        `SELECT id, user_id
-         FROM password_resets
-         WHERE token_hash = ? AND used_at IS NULL AND expires_at > NOW()
-         LIMIT 1`,
-        [tokenHash]
-    );
-
-    if (!rows.length) {
-        const error = new Error('Invalid or expired reset token');
-        error.status = 400;
-        throw error;
-    }
-
-    const resetRecord = rows[0];
-    const passwordHash = await bcrypt.hash(new_password, 12);
-    const connection = await pool.getConnection();
-
-    try {
-        await connection.beginTransaction();
-        await connection.execute(
-            'UPDATE users SET password_hash = ? WHERE id = ?',
-            [passwordHash, resetRecord.user_id]
-        );
-        await connection.execute(
-            'UPDATE password_resets SET used_at = NOW() WHERE user_id = ? AND used_at IS NULL',
-            [resetRecord.user_id]
-        );
-        await connection.commit();
-    } catch (error) {
-        await connection.rollback();
-        throw error;
-    } finally {
-        connection.release();
-    }
-
-    return { message: 'Password has been reset successfully. You can now sign in.' };
-}
-
 async function changePassword(userId, { current_password, new_password }) {
     if (current_password === new_password) {
         const error = new Error('New password must be different from your current password');
@@ -216,7 +124,5 @@ async function changePassword(userId, { current_password, new_password }) {
 module.exports = {
     registerUser,
     loginUser,
-    requestPasswordReset,
-    resetPassword,
     changePassword
 };

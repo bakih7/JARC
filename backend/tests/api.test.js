@@ -214,7 +214,16 @@ describe('JobHub API routes (mocked DB)', () => {
     });
 
     it('POST /api/auth/forgot-password generates reset token for existing user', async () => {
+        const mailer = require('../src/config/mailer');
+        const originalSendMail = mailer.sendMail;
         let insertedHash = null;
+        let sentResetUrl = null;
+
+        mailer.sendMail = async ({ html }) => {
+            const match = html.match(/token=([a-f0-9]+)/i);
+            sentResetUrl = match ? match[1] : null;
+            return { messageId: 'test-id' };
+        };
 
         pool.execute = async (sql) => {
             if (sql.includes('SELECT id, email, full_name FROM users')) {
@@ -226,7 +235,7 @@ describe('JobHub API routes (mocked DB)', () => {
         pool.getConnection = async () => ({
             beginTransaction: async () => {},
             execute: async (sql, params) => {
-                if (sql.includes('INSERT INTO password_resets')) {
+                if (sql.includes('INSERT INTO password_reset_tokens')) {
                     insertedHash = params[1];
                 }
                 return [{}];
@@ -236,32 +245,33 @@ describe('JobHub API routes (mocked DB)', () => {
             release: () => {}
         });
 
-        const res = await fetch(`${baseUrl}/api/auth/forgot-password`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email: 'jane@example.com' })
-        });
+        try {
+            const res = await fetch(`${baseUrl}/api/auth/forgot-password`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: 'jane@example.com' })
+            });
 
-        assert.equal(res.status, 200);
-        const data = await res.json();
-        assert.ok(data.reset_token);
-        const expectedHash = crypto.createHash('sha256').update(data.reset_token).digest('hex');
-        assert.equal(insertedHash, expectedHash);
+            assert.equal(res.status, 200);
+            const data = await res.json();
+            assert.equal(data.reset_token, undefined);
+            assert.ok(sentResetUrl);
+            const expectedHash = crypto.createHash('sha256').update(sentResetUrl).digest('hex');
+            assert.equal(insertedHash, expectedHash);
+        } finally {
+            mailer.sendMail = originalSendMail;
+        }
     });
 
     it('POST /api/auth/reset-password resets password with valid token', async () => {
         let updatedUserId = null;
 
-        pool.execute = async (sql) => {
-            if (sql.includes('FROM password_resets')) {
-                return [[{ id: 7, user_id: 20 }]];
-            }
-            return [[]];
-        };
-
         pool.getConnection = async () => ({
             beginTransaction: async () => {},
             execute: async (sql, params) => {
+                if (sql.includes('FROM password_reset_tokens')) {
+                    return [[{ id: 7, user_id: 20, used_at: null, is_expired: 0 }]];
+                }
                 if (sql.includes('UPDATE users SET password_hash')) {
                     updatedUserId = params[1];
                 }
@@ -277,7 +287,8 @@ describe('JobHub API routes (mocked DB)', () => {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
                 token: 'valid-sample-token',
-                new_password: 'NewPassword123!'
+                newPassword: 'NewPassword123!',
+                confirmPassword: 'NewPassword123!'
             })
         });
 
