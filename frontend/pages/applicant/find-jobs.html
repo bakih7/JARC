@@ -51,6 +51,31 @@
             </div>
         </main>
     </div>
+    <div id="job-detail-modal" class="app-modal" hidden aria-modal="true" role="dialog" aria-labelledby="detail-job-title">
+        <div class="app-modal-card">
+            <div class="app-modal-head">
+                <div>
+                    <small id="detail-company-name">Company</small>
+                    <h2 id="detail-job-title">Loading job details…</h2>
+                </div>
+                <button type="button" class="app-modal-close" id="close-job-detail" aria-label="Close job details">&times;</button>
+            </div>
+            <div id="detail-job-meta" class="app-modal-meta"></div>
+            <div class="app-modal-section">
+                <h3>Job Description</h3>
+                <p id="detail-job-description" class="app-modal-description"></p>
+            </div>
+            <div class="app-modal-section">
+                <label class="app-modal-label" for="detail-cover-letter">Cover letter (optional)</label>
+                <textarea id="detail-cover-letter" class="app-modal-textarea" rows="3" placeholder="Briefly share why you are a good fit for this role…"></textarea>
+            </div>
+            <div id="detail-job-message" class="app-message"></div>
+            <div class="app-modal-actions">
+                <button type="button" class="app-btn app-btn-outline" id="detail-save-btn">Save Job</button>
+                <button type="button" class="app-btn" id="detail-apply-btn">Apply Now</button>
+            </div>
+        </div>
+    </div>
     <script src="../../js/api.js"></script>
     <script src="../../js/applicant.js"></script>
 </body>

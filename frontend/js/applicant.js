@@ -136,10 +136,15 @@ async function getJobs(f = {}) {
       ? jobs
           .map(
             (j) =>
-              `<article class="app-job"><div class="app-job-logo">${esc((j.company_name || "J")[0].toUpperCase())}</div><div class="app-job-info"><strong>${esc(j.title)}</strong><small>${esc(j.company_name)} · ${esc(j.location)} · ${esc(j.employment_type || "full_time").replaceAll("_", " ")}</small></div><div class="app-actions"><button class="app-btn app-btn-outline save-job" data-id="${Number(j.id)}">Save</button><button class="app-btn app-btn-outline apply-job" data-id="${Number(j.id)}">Apply</button></div></article>`,
+              `<article class="app-job"><div class="app-job-logo">${esc((j.company_name || "J")[0].toUpperCase())}</div><div class="app-job-info"><strong>${esc(j.title)}</strong><small>${esc(j.company_name)} · ${esc(j.location)} · ${esc(j.employment_type || "full_time").replaceAll("_", " ")}</small></div><div class="app-actions"><button type="button" class="app-btn app-btn-outline view-job-detail" data-id="${Number(j.id)}">View Details</button><button class="app-btn app-btn-outline save-job" data-id="${Number(j.id)}">Save</button><button class="app-btn app-btn-outline apply-job" data-id="${Number(j.id)}">Apply</button></div></article>`,
           )
           .join("")
       : '<div class="app-empty"><strong>No open jobs found</strong>Try another search.</div>';
+    box
+      .querySelectorAll(".view-job-detail")
+      .forEach((btn) =>
+        btn.addEventListener("click", () => openJobDetail(btn.dataset.id)),
+      );
     box
       .querySelectorAll(".save-job")
       .forEach((btn) => btn.addEventListener("click", () => saveJob(btn)));
@@ -150,6 +155,115 @@ async function getJobs(f = {}) {
     box.innerHTML = `<div class="app-empty">${esc(e.message)}</div>`;
   }
 }
+
+function formatSalaryRange(job) {
+  const min = job.salary_min != null ? Number(job.salary_min) : null;
+  const max = job.salary_max != null ? Number(job.salary_max) : null;
+  const cur = esc(job.currency || "USD");
+  if (min !== null && max !== null) {
+    return `${cur} ${min.toLocaleString()} – ${max.toLocaleString()}`;
+  }
+  if (min !== null) return `From ${cur} ${min.toLocaleString()}`;
+  if (max !== null) return `Up to ${cur} ${max.toLocaleString()}`;
+  return "Not specified";
+}
+
+function closeJobDetailModal() {
+  const modal = document.querySelector("#job-detail-modal");
+  if (modal) modal.hidden = true;
+}
+
+async function openJobDetail(jobId) {
+  const modal = document.querySelector("#job-detail-modal");
+  if (!modal) return;
+
+  const titleEl = document.querySelector("#detail-job-title");
+  const companyEl = document.querySelector("#detail-company-name");
+  const metaEl = document.querySelector("#detail-job-meta");
+  const descEl = document.querySelector("#detail-job-description");
+  const coverEl = document.querySelector("#detail-cover-letter");
+  const msgEl = document.querySelector("#detail-job-message");
+  const saveBtn = document.querySelector("#detail-save-btn");
+  const applyBtn = document.querySelector("#detail-apply-btn");
+
+  titleEl.textContent = "Loading job details…";
+  companyEl.textContent = "";
+  metaEl.innerHTML = "";
+  descEl.textContent = "";
+  if (coverEl) coverEl.value = "";
+  if (msgEl) msgEl.textContent = "";
+  saveBtn.disabled = true;
+  applyBtn.disabled = true;
+  applyBtn.textContent = "Apply Now";
+  saveBtn.textContent = "Save Job";
+  modal.hidden = false;
+
+  try {
+    const res = await apiRequest(`/jobs/${Number(jobId)}`);
+    const job = res.job || res;
+
+    companyEl.textContent = job.company_name || "Company";
+    titleEl.textContent = job.title || "Untitled Position";
+    descEl.textContent = job.description || "No description provided.";
+
+    const employmentType = String(job.employment_type || "full_time").replaceAll("_", " ");
+    metaEl.innerHTML = `
+      <span><strong>Location:</strong> ${esc(job.location || "—")}</span>
+      <span><strong>Type:</strong> ${esc(employmentType)}</span>
+      <span><strong>Salary:</strong> ${formatSalaryRange(job)}</span>
+      <span><strong>Deadline:</strong> ${job.deadline ? dateText(job.deadline) : "Open until filled"}</span>
+    `;
+
+    saveBtn.disabled = false;
+    applyBtn.disabled = false;
+
+    saveBtn.onclick = async () => {
+      saveBtn.disabled = true;
+      saveBtn.textContent = "Saving…";
+      try {
+        const r = await apiRequest(`/saved-jobs/${Number(job.id)}`, {
+          method: "POST",
+        });
+        msgEl.textContent = r.message || "Job saved.";
+        saveBtn.textContent = "Saved";
+      } catch (err) {
+        msgEl.textContent = err.message;
+        saveBtn.disabled = false;
+        saveBtn.textContent = "Save Job";
+      }
+    };
+
+    applyBtn.onclick = async () => {
+      if (!confirm("Submit an application for this job?")) return;
+      applyBtn.disabled = true;
+      applyBtn.textContent = "Submitting…";
+      try {
+        const coverLetter = coverEl ? coverEl.value.trim() : "";
+        const r = await apiRequest(`/applications/jobs/${Number(job.id)}`, {
+          method: "POST",
+          body: JSON.stringify(coverLetter ? { cover_letter: coverLetter } : {}),
+        });
+        msgEl.textContent = r.message || "Application submitted.";
+        applyBtn.textContent = "Applied";
+      } catch (err) {
+        msgEl.textContent = err.message;
+        applyBtn.disabled = false;
+        applyBtn.textContent = "Apply Now";
+      }
+    };
+  } catch (err) {
+    titleEl.textContent = "Could not load job details";
+    if (msgEl) msgEl.textContent = err.message;
+  }
+}
+
+document.querySelector("#close-job-detail")?.addEventListener("click", closeJobDetailModal);
+document.querySelector("#job-detail-modal")?.addEventListener("click", (e) => {
+  if (e.target.id === "job-detail-modal") closeJobDetailModal();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeJobDetailModal();
+});
 async function saveJob(btn) {
   btn.disabled = true;
   btn.textContent = "Saving…";
