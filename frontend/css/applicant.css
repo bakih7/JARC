@@ -691,8 +691,70 @@ body.app-body {
   cursor: not-allowed;
 }
 
-.app-form input[readonly] {
-  background: #f3f6f3;
-  color: #6c7870;
-  cursor: not-allowed;
+#change-password-form {
+  max-width: 720px;
+  gap: 16px;
+}
+
+#change-password-form>label:first-child {
+  grid-column: 1 / -1;
+  max-width: calc(50% - 8px);
+}
+
+#change-password-form .password-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+#change-password-form .password-field input {
+  width: 100%;
+  padding-right: 64px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#change-password-form .password-field input:focus {
+  border-color: #54816a;
+  box-shadow: 0 0 0 3px #54816a18;
+}
+
+#change-password-form .toggle-password-btn {
+  position: absolute;
+  right: 10px;
+  border: none;
+  background: transparent;
+  color: #174b3c;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 6px;
+}
+
+#change-password-form .toggle-password-btn:hover {
+  background: #edf3ed;
+}
+
+#change-password-form #change-password-message {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 12px;
+  color: #174b3c;
+}
+
+#change-password-form button[type="submit"] {
+  grid-column: 1 / -1;
+  justify-self: start;
+  padding: 11px 20px;
+  border-radius: 9px;
+}
+
+@media (max-width: 700px) {
+  #change-password-form {
+    grid-template-columns: 1fr;
+  }
+
+  #change-password-form>label:first-child {
+    max-width: 100%;
+  }
 }
