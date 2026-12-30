@@ -52,13 +52,6 @@ async function updateApplicantProfile(userId, data) {
             [userId, phone, resumeUrl, experience]
         );
 
-        if (Object.hasOwn(data, 'full_name') && data.full_name) {
-            await connection.execute(
-                'UPDATE users SET full_name = ? WHERE id = ? AND role = ?',
-                [data.full_name.trim(), userId, 'applicant']
-            );
-        }
-
         await connection.commit();
 
         return getApplicantProfile(userId);

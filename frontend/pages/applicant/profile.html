@@ -27,7 +27,7 @@
     <main class="app-main">
       <header class="app-topbar">
         <div>
-          <small>Applicant Workspace</small><strong id="topbar-name">Welcome back</strong>
+          <strong id="topbar-name">Welcome back</strong>
         </div>
         <div class="app-avatar" id="user-avatar">J</div>
       </header>
@@ -57,22 +57,26 @@
               Current password
               <div class="password-field">
                 <input id="applicant-current-password" type="password" name="current_password" required />
-                <button type="button" class="toggle-password-btn" data-toggle-password="applicant-current-password" aria-label="Show password">Show</button>
+                <button type="button" class="toggle-password-btn" data-toggle-password="applicant-current-password"
+                  aria-label="Show password">Show</button>
               </div>
             </label>
             <label>
               New password
               <div class="password-field">
-                <input id="applicant-new-password" type="password" name="new_password" minlength="8" placeholder="At least 8 characters" required />
-                <button type="button" class="toggle-password-btn" data-toggle-password="applicant-new-password" aria-label="Show password">Show</button>
+                <input id="applicant-new-password" type="password" name="new_password" minlength="8"
+                  placeholder="At least 8 characters" required />
+                <button type="button" class="toggle-password-btn" data-toggle-password="applicant-new-password"
+                  aria-label="Show password">Show</button>
               </div>
             </label>
             <label>
               Confirm new password
               <div class="password-field">
-                <input id="applicant-confirm-password" type="password" name="confirm_password" minlength="8" placeholder="Re-enter new password"
-                  required />
-                <button type="button" class="toggle-password-btn" data-toggle-password="applicant-confirm-password" aria-label="Show password">Show</button>
+                <input id="applicant-confirm-password" type="password" name="confirm_password" minlength="8"
+                  placeholder="Re-enter new password" required />
+                <button type="button" class="toggle-password-btn" data-toggle-password="applicant-confirm-password"
+                  aria-label="Show password">Show</button>
               </div>
             </label>
             <p id="change-password-message" class="app-message" aria-live="polite"></p>

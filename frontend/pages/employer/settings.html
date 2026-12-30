@@ -33,7 +33,6 @@
         <main class="app-main">
             <header class="app-topbar">
                 <div>
-                    <small>Employer Workspace</small>
                     <strong id="topbar-name">Settings</strong>
                 </div>
                 <div class="app-avatar" id="user-avatar">J</div>
@@ -68,23 +67,29 @@
                             Current password
                             <div class="password-field">
                                 <input id="employer-current-password" type="password" name="current_password" required>
-                                <button type="button" class="toggle-password-btn" data-toggle-password="employer-current-password" aria-label="Show password">Show</button>
+                                <button type="button" class="toggle-password-btn"
+                                    data-toggle-password="employer-current-password"
+                                    aria-label="Show password">Show</button>
                             </div>
                         </label>
                         <label>
                             New password
                             <div class="password-field">
-                                <input id="employer-new-password" type="password" name="new_password" minlength="8" placeholder="At least 8 characters"
-                                    required>
-                                <button type="button" class="toggle-password-btn" data-toggle-password="employer-new-password" aria-label="Show password">Show</button>
+                                <input id="employer-new-password" type="password" name="new_password" minlength="8"
+                                    placeholder="At least 8 characters" required>
+                                <button type="button" class="toggle-password-btn"
+                                    data-toggle-password="employer-new-password"
+                                    aria-label="Show password">Show</button>
                             </div>
                         </label>
                         <label>
                             Confirm new password
                             <div class="password-field">
-                                <input id="employer-confirm-password" type="password" name="confirm_password" minlength="8"
-                                    placeholder="Re-enter new password" required>
-                                <button type="button" class="toggle-password-btn" data-toggle-password="employer-confirm-password" aria-label="Show password">Show</button>
+                                <input id="employer-confirm-password" type="password" name="confirm_password"
+                                    minlength="8" placeholder="Re-enter new password" required>
+                                <button type="button" class="toggle-password-btn"
+                                    data-toggle-password="employer-confirm-password"
+                                    aria-label="Show password">Show</button>
                             </div>
                         </label>
                         <p id="change-password-message" class="app-message" aria-live="polite"></p>

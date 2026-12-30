@@ -62,13 +62,19 @@ if (registerForm) {
 
     try {
       const form = new FormData(registerForm);
+      const password = String(form.get('password') || '');
+      const strengthError = validateStrongPassword(password);
+      if (strengthError) {
+        message.textContent = strengthError;
+        return;
+      }
 
       const result = await apiRequest('/auth/register', {
         method: 'POST',
         body: JSON.stringify({
           full_name: form.get('full_name'),
           email: form.get('email'),
-          password: form.get('password'),
+          password,
           role: form.get('role')
         })
       });

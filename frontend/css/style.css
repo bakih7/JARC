@@ -34,7 +34,6 @@ a {
 .site-header {
   height: 82px;
   padding: 0 7.5%;
-  scroll-behavior: sticky;;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -42,7 +41,7 @@ a {
 }
 
 .site-header-floating {
-  position: absolute;
+  position: fixed;
   top: 18px;
   left: 5%;
   right: 5%;
@@ -105,11 +104,12 @@ a {
 
 .btn-primary {
   background: var(--green);
-  color: white;
+  color: #ffffff;
 }
 
 .btn-primary:hover {
-  background: #103c30;
+  color: #ffffff;
+  background: #18ab83;
 }
 
 .nav-cta {

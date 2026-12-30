@@ -4,6 +4,7 @@ const params = new URLSearchParams(location.search);
 const titleInput = document.querySelector('#title');
 const locationInput = document.querySelector('#location');
 const employmentInput = document.querySelector('#employment');
+let activeCategory = params.get('category') || '';
 if (titleInput) titleInput.value = params.get('title') || '';
 if (locationInput) locationInput.value = params.get('location') || '';
 
@@ -18,6 +19,7 @@ async function loadJobs() {
   if (titleInput.value.trim()) query.set('title', titleInput.value.trim());
   if (locationInput.value.trim()) query.set('location', locationInput.value.trim());
   if (employmentInput.value) query.set('employment_type', employmentInput.value);
+  if (activeCategory) query.set('category', activeCategory);
   try {
     const data = await apiRequest(`/jobs?${query.toString()}`);
     const jobs = data.jobs || [];
@@ -55,5 +57,8 @@ async function loadJobs() {
   }
 }
 
-document.querySelector('#search-button').addEventListener('click', loadJobs);
+document.querySelector('#search-button').addEventListener('click', () => {
+  activeCategory = '';
+  loadJobs();
+});
 loadJobs();

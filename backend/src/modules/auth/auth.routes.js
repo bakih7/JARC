@@ -31,12 +31,23 @@ const validateRequest = (req, res, next) => {
     next();
 };
 
+const validateStrongPassword = (value) => {
+    const strengthError = validatePasswordStrength(value);
+    if (strengthError) {
+        throw new Error(strengthError);
+    }
+    return true;
+};
+
 router.post(
     '/register',
     [
         body('full_name').trim().notEmpty().withMessage('Full name is required'),
         body('email').isEmail().withMessage('Enter a valid email'),
-        body('password').isLength({ min: 8 }).withMessage('Password must be at least 8 characters'),
+        body('password')
+            .notEmpty()
+            .withMessage('Password is required')
+            .custom(validateStrongPassword),
         body('role').isIn(['applicant', 'employer']).withMessage('Invalid account role')
     ],
     validateRequest,
@@ -102,7 +113,10 @@ router.post(
     authorize('applicant', 'employer'),
     [
         body('current_password').notEmpty().withMessage('Current password is required'),
-        body('new_password').isLength({ min: 8 }).withMessage('New password must be at least 8 characters')
+        body('new_password')
+            .notEmpty()
+            .withMessage('New password is required')
+            .custom(validateStrongPassword)
     ],
     validateRequest,
     changePassword

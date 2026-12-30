@@ -368,11 +368,9 @@ async function profile() {
           Full name
           <input
             type="text"
-            name="full_name"
             value="${esc(p.full_name || "")}"
-            required
-            minlength="2"
-            maxlength="120"
+            readonly
+            aria-readonly="true"
           >
         </label>
 
@@ -382,6 +380,7 @@ async function profile() {
             type="email"
             value="${esc(p.email || "")}"
             readonly
+            aria-readonly="true"
           >
         </label>
 
@@ -423,7 +422,6 @@ async function profile() {
         const updated = await apiRequest("/profile/me", {
           method: "PUT",
           body: JSON.stringify({
-            full_name: data.get("full_name").trim(),
             phone: data.get("phone").trim(),
             experience: data.get("experience").trim()
           })

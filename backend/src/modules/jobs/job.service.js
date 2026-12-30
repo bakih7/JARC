@@ -70,6 +70,13 @@ async function getEmployerJobs(ownerId) {
     return jobs;
 }
 
+const CATEGORY_KEYWORDS = {
+    technology: ['developer', 'engineer', 'software', 'tech', 'data', 'it', 'web', 'cloud', 'devops'],
+    design: ['design', 'ui', 'ux', 'creative', 'graphic', 'product designer', 'figma'],
+    business: ['business', 'analyst', 'finance', 'operations', 'manager', 'accounting', 'sales'],
+    marketing: ['marketing', 'seo', 'content', 'social media', 'brand', 'growth']
+};
+
 async function getAllJobs(filters = {}) {
     let query = `
         SELECT jobs.*, companies.name AS company_name
@@ -93,6 +100,17 @@ async function getAllJobs(filters = {}) {
     if (filters.employment_type) {
         query += ' AND jobs.employment_type = ?';
         params.push(filters.employment_type);
+    }
+
+    const categoryKey = String(filters.category || '').trim().toLowerCase();
+    const keywords = CATEGORY_KEYWORDS[categoryKey];
+    if (keywords) {
+        const clauses = keywords.map(() => '(jobs.title LIKE ? OR jobs.description LIKE ?)');
+        query += ` AND (${clauses.join(' OR ')})`;
+        keywords.forEach((kw) => {
+            const pattern = `%${kw}%`;
+            params.push(pattern, pattern);
+        });
     }
 
     query += ' ORDER BY jobs.created_at DESC';
