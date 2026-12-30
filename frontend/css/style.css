@@ -34,11 +34,27 @@ a {
 .site-header {
   height: 82px;
   padding: 0 7.5%;
+  scroll-behavior: sticky;;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: rgba(248, 248, 243, 0.96);
   border-bottom: 1px solid rgba(30, 70, 50, 0.06);
+}
+
+.site-header-floating {
+  position: absolute;
+  top: 18px;
+  left: 5%;
+  right: 5%;
+  height: 74px;
+  padding: 0 28px;
+  border-radius: 18px;
+  background: rgba(248, 248, 243, 0.38);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 12px 32px rgba(23, 75, 60, 0.1);
+  z-index: 20;
 }
 
 .brand {
@@ -108,7 +124,7 @@ a {
 }
 
 .hero {
-  padding: 80px 9% 86px;
+  padding: 132px 9% 86px;
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
   gap: 40px;
@@ -526,7 +542,7 @@ a {
 
   .hero {
     display: block;
-    padding: 55px 6% 35px;
+    padding: 118px 6% 35px;
   }
 
   .hero h1 {

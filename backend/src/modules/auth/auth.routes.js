@@ -47,7 +47,8 @@ router.post(
     '/login',
     [
         body('email').isEmail().withMessage('Enter a valid email'),
-        body('password').notEmpty().withMessage('Password is required')
+        body('password').notEmpty().withMessage('Password is required'),
+        body('role').optional().isIn(['applicant', 'employer']).withMessage('Invalid account role')
     ],
     validateRequest,
     login

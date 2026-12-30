@@ -55,16 +55,25 @@
           <form id="change-password-form" class="app-form">
             <label>
               Current password
-              <input type="password" name="current_password" required />
+              <div class="password-field">
+                <input id="applicant-current-password" type="password" name="current_password" required />
+                <button type="button" class="toggle-password-btn" data-toggle-password="applicant-current-password" aria-label="Show password">Show</button>
+              </div>
             </label>
             <label>
               New password
-              <input type="password" name="new_password" minlength="8" placeholder="At least 8 characters" required />
+              <div class="password-field">
+                <input id="applicant-new-password" type="password" name="new_password" minlength="8" placeholder="At least 8 characters" required />
+                <button type="button" class="toggle-password-btn" data-toggle-password="applicant-new-password" aria-label="Show password">Show</button>
+              </div>
             </label>
             <label>
               Confirm new password
-              <input type="password" name="confirm_password" minlength="8" placeholder="Re-enter new password"
-                required />
+              <div class="password-field">
+                <input id="applicant-confirm-password" type="password" name="confirm_password" minlength="8" placeholder="Re-enter new password"
+                  required />
+                <button type="button" class="toggle-password-btn" data-toggle-password="applicant-confirm-password" aria-label="Show password">Show</button>
+              </div>
             </label>
             <p id="change-password-message" class="app-message" aria-live="polite"></p>
             <button type="submit" class="btn btn-primary">Update Password</button>

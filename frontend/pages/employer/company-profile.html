@@ -17,24 +17,23 @@
 
         <!-- Sidebar -->
         <aside class="app-sidebar">
-
-            <div class="app-brand">
-                <h2>JARC</h2>
-            </div>
-
+            <a class="app-brand" href="dashboard.html"><span class="app-brand-mark">JARC</span></a>
+            <div class="app-nav-label">EMPLOYER WORKSPACE</div>
             <nav class="app-nav">
-                <a href="dashboard.html">Dashboard</a>
-                <a href="post-job.html">Post a Job</a>
-                <a href="my-jobs.html">My Jobs</a>
-                <a href="applicants.html">Applicants</a>
-                <a href="interviews.html">Interviews</a>
-                <a href="company-profile.html" class="active">Company Profile</a>
-                <a href="settings.html">Settings</a>
-                <a href="help.html">Help Center</a>
-                <a href="#" id="logout-link">Log Out</a>
+                <a href="dashboard.html"><span>⌂</span> Dashboard</a>
+                <a href="post-job.html"><span>＋</span> Post a Job</a>
+                <a href="my-jobs.html"><span>▤</span> My Jobs</a>
+                <a href="applicants.html"><span>♙</span> Applicants</a>
+                <a href="interviews.html"><span>▣</span> Interviews</a>
+                <a class="active" href="company-profile.html"><span>◉</span> Company Profile</a>
+                <a href="settings.html"><span>⚙</span> Settings</a>
+                <a href="help.html"><span>?</span> Help Center</a>
             </nav>
-
+            <div class="app-sidebar-bottom">
+                <a href="#" id="logout-link">↪ &nbsp; Log Out</a>
+            </div>
         </aside>
+
 
 
         <!-- Main Content -->
@@ -42,13 +41,11 @@
 
             <header class="app-topbar">
                 <div>
-                    <h2>Company Profile</h2>
-                    <p>Manage your company information.</p>
+                    <small>Employer Workspace</small>
+                    <strong id="topbar-name">Company Profile</strong>
                 </div>
-
-                <div id="topbar-name"></div>
+                <div class="app-avatar" id="user-avatar">J</div>
             </header>
-
 
             <section class="app-content">
 

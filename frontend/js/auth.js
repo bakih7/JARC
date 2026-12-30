@@ -14,12 +14,19 @@ if (loginForm) {
 
     try {
       const form = new FormData(loginForm);
+      const selectedRole = String(form.get('role') || '').trim();
+
+      if (!selectedRole) {
+        message.textContent = 'Please select your account type before continuing.';
+        return;
+      }
 
       const result = await apiRequest('/auth/login', {
         method: 'POST',
         body: JSON.stringify({
           email: form.get('email'),
-          password: form.get('password')
+          password: form.get('password'),
+          role: selectedRole
         })
       });
 

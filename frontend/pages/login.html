@@ -14,7 +14,6 @@
     <aside class="auth-side">
       <a class="brand" href="../index.html"><span class="brand-mark">JARC</span> </a>
       <div>
-        <span class="eyebrow">WELCOME BACK</span>
         <h1>Your next chapter is still waiting.</h1>
         <p>
           Sign in to continue exploring opportunities and managing your
@@ -34,11 +33,19 @@
         <div class="form-group">
           <label for="password">Password</label>
           <div class="password-field">
-            <input id="password" name="password" type="password"
-              placeholder="Enter your password" required />
-            <button type="button" class="toggle-password-btn" data-toggle-password="password" aria-label="Show password">
+            <input id="password" name="password" type="password" placeholder="Enter your password" required />
+            <button type="button" class="toggle-password-btn" data-toggle-password="password"
+              aria-label="Show password">
               Show
             </button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Account type</label>
+          <div class="role-choice">
+            <label><input type="radio" name="role" value="applicant" required />
+              Applicant</label><label><input type="radio" name="role" value="employer" required />
+              Employer</label>
           </div>
         </div>
         <p class="form-message" id="message" aria-live="polite"></p>

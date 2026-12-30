@@ -741,6 +741,17 @@ function initChangePassword() {
   const message = document.querySelector("#change-password-message");
   if (!form) return;
 
+  form.querySelectorAll("[data-toggle-password]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const input = document.getElementById(button.getAttribute("data-toggle-password"));
+      if (!input) return;
+      const isPassword = input.type === "password";
+      input.type = isPassword ? "text" : "password";
+      button.textContent = isPassword ? "Hide" : "Show";
+      button.setAttribute("aria-label", isPassword ? "Hide password" : "Show password");
+    });
+  });
+
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const data = new FormData(form);

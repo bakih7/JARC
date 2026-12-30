@@ -62,7 +62,7 @@ async function registerUser({ full_name, email, password, role }) {
     }
 }
 
-async function loginUser({ email, password }) {
+async function loginUser({ email, password, role }) {
     const cleanEmail = String(email || '').trim().toLowerCase();
     const [users] = await pool.execute(
         'SELECT id, full_name, email, password_hash, role FROM users WHERE email = ?',
@@ -76,6 +76,11 @@ async function loginUser({ email, password }) {
     }
 
     const user = users[0];
+    if (role && user.role !== role) {
+        const error = new Error(`This account is registered as an ${user.role}, not an ${role}`);
+        error.status = 403;
+        throw error;
+    }
     return {
         user: {
             id: user.id,
