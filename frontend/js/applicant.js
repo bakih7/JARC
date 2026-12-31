@@ -45,6 +45,75 @@ function initHeader(u) {
       .join("")
       .toUpperCase();
   if (w) w.textContent = "Good to see you, " + n.split(" ")[0] + "!";
+
+  if (a && !a.dataset.popoverReady) {
+    a.dataset.popoverReady = "1";
+    a.setAttribute("role", "button");
+    a.setAttribute("tabindex", "0");
+    a.setAttribute("aria-haspopup", "true");
+    a.setAttribute("aria-expanded", "false");
+    a.setAttribute("title", "View account details");
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "app-avatar-menu";
+    a.parentNode.insertBefore(wrapper, a);
+    wrapper.appendChild(a);
+
+    const popover = document.createElement("div");
+    popover.className = "app-avatar-popover";
+    popover.hidden = true;
+    wrapper.appendChild(popover);
+
+    const renderPopover = (info) => {
+      popover.innerHTML = `
+        <p class="app-avatar-popover-title">Account Details</p>
+        <p class="app-avatar-popover-row"><small>Name</small>${esc(info.full_name || n)}</p>
+        <p class="app-avatar-popover-row"><small>Email</small>${esc(info.email || "—")}</p>
+        <p class="app-avatar-popover-row"><small>Phone</small>${esc(info.phone || "Not provided")}</p>
+      `;
+    };
+
+    renderPopover(u);
+    let profileLoaded = false;
+
+    const togglePopover = async () => {
+      const willOpen = popover.hidden;
+      popover.hidden = !willOpen;
+      a.setAttribute("aria-expanded", String(willOpen));
+      if (willOpen && !profileLoaded) {
+        profileLoaded = true;
+        try {
+          const res = await apiRequest("/profile/me");
+          if (res?.profile) renderPopover(res.profile);
+        } catch (err) {
+          // Keep cached user info if profile fetch fails.
+        }
+      }
+    };
+
+    a.addEventListener("click", (e) => {
+      e.stopPropagation();
+      togglePopover();
+    });
+    a.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        togglePopover();
+      }
+    });
+    document.addEventListener("click", (e) => {
+      if (!wrapper.contains(e.target)) {
+        popover.hidden = true;
+        a.setAttribute("aria-expanded", "false");
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        popover.hidden = true;
+        a.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
 }
 async function dashboard() {
   let m = document.querySelector("#dashboard-message");

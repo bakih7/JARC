@@ -134,8 +134,8 @@ a {
     linear-gradient(95deg,
       rgba(248, 248, 243, 0.72) 0%,
       rgba(248, 248, 243, 0.45) 52%,
-      rgba(248, 248, 243, 0.15) 100%),
-    url("../assets/images/landingpage.jpg") center / cover no-repeat;
+      rgba(248, 248, 243, 0.15) 80%),
+    url("../assets/images/imag4.jpg") center / cover no-repeat;
 }
 
 .eyebrow {

@@ -114,6 +114,60 @@ function initEmployerHeader(user) {
     if (settingsEmail) {
         settingsEmail.textContent = user.email || "—";
     }
+
+    if (avatar && !avatar.dataset.popoverReady) {
+        avatar.dataset.popoverReady = "1";
+        avatar.setAttribute("role", "button");
+        avatar.setAttribute("tabindex", "0");
+        avatar.setAttribute("aria-haspopup", "true");
+        avatar.setAttribute("aria-expanded", "false");
+        avatar.setAttribute("title", "View account details");
+
+        const wrapper = document.createElement("div");
+        wrapper.className = "app-avatar-menu";
+        avatar.parentNode.insertBefore(wrapper, avatar);
+        wrapper.appendChild(avatar);
+
+        const popover = document.createElement("div");
+        popover.className = "app-avatar-popover";
+        popover.hidden = true;
+        popover.innerHTML = `
+            <p class="app-avatar-popover-title">Account Details</p>
+            <p class="app-avatar-popover-row"><small>Name</small>${esc(name)}</p>
+            <p class="app-avatar-popover-row"><small>Email</small>${esc(user.email || "—")}</p>
+            <p class="app-avatar-popover-row"><small>Phone</small>${esc(user.phone || "Not provided")}</p>
+        `;
+        wrapper.appendChild(popover);
+
+        const togglePopover = () => {
+            const willOpen = popover.hidden;
+            popover.hidden = !willOpen;
+            avatar.setAttribute("aria-expanded", String(willOpen));
+        };
+
+        avatar.addEventListener("click", (e) => {
+            e.stopPropagation();
+            togglePopover();
+        });
+        avatar.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                togglePopover();
+            }
+        });
+        document.addEventListener("click", (e) => {
+            if (!wrapper.contains(e.target)) {
+                popover.hidden = true;
+                avatar.setAttribute("aria-expanded", "false");
+            }
+        });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+                popover.hidden = true;
+                avatar.setAttribute("aria-expanded", "false");
+            }
+        });
+    }
 }
 
 
