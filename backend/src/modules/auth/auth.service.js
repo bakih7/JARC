@@ -1,3 +1,5 @@
+const fs = require('fs/promises');
+const path = require('path');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 const { pool } = require('../../config/database');
@@ -126,8 +128,67 @@ async function changePassword(userId, { current_password, new_password }) {
     return { message: 'Password updated successfully' };
 }
 
+async function deleteAccount(userId, { password }) {
+    const [users] = await pool.execute(
+        'SELECT id, password_hash FROM users WHERE id = ?',
+        [userId]
+    );
+
+    if (!users.length) {
+        const error = new Error('User not found');
+        error.status = 404;
+        throw error;
+    }
+
+    const matches = await bcrypt.compare(String(password || ''), users[0].password_hash);
+    if (!matches) {
+        const error = new Error('Incorrect password');
+        error.status = 401;
+        throw error;
+    }
+
+    const [profiles] = await pool.execute(
+        'SELECT resume_url FROM applicant_profiles WHERE user_id = ?',
+        [userId]
+    );
+    const resumeUrl = profiles[0]?.resume_url || '';
+
+    const connection = await pool.getConnection();
+    try {
+        await connection.beginTransaction();
+        await connection.execute(
+            'DELETE FROM interviews WHERE scheduled_by = ?',
+            [userId]
+        );
+        const [result] = await connection.execute(
+            'DELETE FROM users WHERE id = ?',
+            [userId]
+        );
+        if (result.affectedRows === 0) {
+            const error = new Error('User not found');
+            error.status = 404;
+            throw error;
+        }
+        await connection.commit();
+    } catch (error) {
+        await connection.rollback();
+        throw error;
+    } finally {
+        connection.release();
+    }
+
+    if (resumeUrl.includes('/uploads/resumes/')) {
+        const filename = path.basename(resumeUrl);
+        const filePath = path.join(__dirname, '..', '..', '..', 'uploads', 'resumes', filename);
+        await fs.unlink(filePath).catch(() => {});
+    }
+
+    return { message: 'Account deleted successfully' };
+}
+
 module.exports = {
     registerUser,
     loginUser,
-    changePassword
+    changePassword,
+    deleteAccount
 };

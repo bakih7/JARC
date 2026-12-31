@@ -799,6 +799,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   if (document.querySelector("#profile-details")) profile();
   if (document.querySelector("#change-password-form")) initChangePassword();
+  if (document.querySelector("#delete-account-form")) initDeleteAccount();
   if (document.querySelector("#resume-details")) resume();
   if (document.querySelector("#saved-jobs-list")) savedJobs();
 });
@@ -848,6 +849,52 @@ function initChangePassword() {
     } catch (error) {
       message.textContent = error.message;
     } finally {
+      submitBtn.disabled = false;
+    }
+  });
+}
+
+function initDeleteAccount() {
+  const form = document.querySelector("#delete-account-form");
+  const message = document.querySelector("#delete-account-message");
+  if (!form) return;
+
+  form.querySelectorAll("[data-toggle-password]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const input = document.getElementById(button.getAttribute("data-toggle-password"));
+      if (!input) return;
+      const isPassword = input.type === "password";
+      input.type = isPassword ? "text" : "password";
+      button.textContent = isPassword ? "Hide" : "Show";
+      button.setAttribute("aria-label", isPassword ? "Hide password" : "Show password");
+    });
+  });
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const password = String(new FormData(form).get("password") || "");
+    if (!password) {
+      message.textContent = "Password is required.";
+      return;
+    }
+    if (!confirm("Are you sure you want to permanently delete your account? This action cannot be undone.")) {
+      return;
+    }
+
+    const submitBtn = form.querySelector('button[type="submit"]');
+    submitBtn.disabled = true;
+    message.textContent = "Deleting account...";
+
+    try {
+      await apiRequest("/auth/account", {
+        method: "DELETE",
+        body: JSON.stringify({ password }),
+      });
+      localStorage.removeItem("jobhub_token");
+      localStorage.removeItem("jobhub_user");
+      window.location.href = "../../index.html";
+    } catch (error) {
+      message.textContent = error.message;
       submitBtn.disabled = false;
     }
   });

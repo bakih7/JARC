@@ -1,6 +1,6 @@
 
 const express = require('express');
-const { body, validationResult } = require('express-validator');
+const { body, param, validationResult } = require('express-validator');
 
 const authenticate = require('../../middleware/authenticate');
 const authorize = require('../../middleware/authorize');
@@ -10,7 +10,8 @@ const {
     getAllJobs,
     getMyJobs,
     getJobById,
-    updateJob
+    updateJob,
+    deleteJob
 } = require('./job.controller');
 
 const router = express.Router();
@@ -74,6 +75,15 @@ router.put(
     jobUpdateValidation,
     validate,
     updateJob
+);
+
+router.delete(
+    '/:id',
+    authenticate,
+    authorize('employer'),
+    param('id').isInt({ min: 1 }).withMessage('Invalid job ID'),
+    validate,
+    deleteJob
 );
 
 module.exports = router;

@@ -83,6 +83,24 @@
             <button type="submit" class="btn btn-primary">Update Password</button>
           </form>
         </section>
+        <section class="app-panel app-danger-panel">
+          <div class="app-panel-head">
+            <h2>Delete Account</h2>
+          </div>
+          <p class="app-danger-text">Permanently delete your account, profile, applications, and saved jobs. This cannot be undone.</p>
+          <form id="delete-account-form" class="app-form">
+            <label>
+              Confirm your password
+              <div class="password-field">
+                <input id="applicant-delete-password" type="password" name="password" placeholder="Enter your password" required />
+                <button type="button" class="toggle-password-btn" data-toggle-password="applicant-delete-password"
+                  aria-label="Show password">Show</button>
+              </div>
+            </label>
+            <p id="delete-account-message" class="app-message" aria-live="polite"></p>
+            <button type="submit" class="app-btn app-btn-danger">Delete My Account</button>
+          </form>
+        </section>
       </div>
     </main>
   </div>

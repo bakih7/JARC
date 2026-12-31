@@ -549,16 +549,24 @@ async function employerMyJobs() {
                 </td>
 
                 <td>
-                    <select
-                        class="job-status-action"
-                        data-job-id="${esc(job.id)}"
-                        aria-label="Change status for ${esc(job.title)}"
-                    >
-                        <option value="">Change status</option>
-                        <option value="open">Open</option>
-                        <option value="closed">Closed</option>
-                        <option value="draft">Draft</option>
-                    </select>
+                    <div class="app-actions">
+                        <select
+                            class="job-status-action"
+                            data-job-id="${esc(job.id)}"
+                            aria-label="Change status for ${esc(job.title)}"
+                        >
+                            <option value="">Change status</option>
+                            <option value="open">Open</option>
+                            <option value="closed">Closed</option>
+                            <option value="draft">Draft</option>
+                        </select>
+                        <button
+                            type="button"
+                            class="app-btn app-btn-danger delete-job-btn"
+                            data-job-id="${esc(job.id)}"
+                            data-job-title="${esc(job.title)}"
+                        >Delete</button>
+                    </div>
                 </td>
             </tr>
         `).join("");
@@ -646,12 +654,70 @@ async function employerMyJobs() {
             message.textContent =
                 "Job status updated successfully.";
 
+            // Delete posted job
+    table.addEventListener("click", async event => {
+        const button = event.target.closest(".delete-job-btn");
+        if (!button) return;
+
+        const jobId = button.dataset.jobId;
+        const jobTitle = button.dataset.jobTitle || "this job";
+
+        if (!confirm(`Delete "${jobTitle}"? This will also remove all its applications.`)) {
+            return;
+        }
+
+        button.disabled = true;
+        button.textContent = "Deleting...";
+        message.textContent = "Deleting job...";
+
+        try {
+            const result = await apiRequest(`/jobs/${jobId}`, {
+                method: "DELETE"
+            });
+            message.textContent = result.message || "Job deleted successfully.";
             await loadJobs();
+        } catch (error) {
+            message.textContent = error.message;
+            button.disabled = false;
+            button.textContent = "Delete";
+        }
+    });
+
+    await loadJobs();
 
         } catch (error) {
             message.textContent = error.message;
             select.disabled = false;
             select.value = "";
+        }
+    });
+
+    // Delete posted job
+    table.addEventListener("click", async event => {
+        const button = event.target.closest(".delete-job-btn");
+        if (!button) return;
+
+        const jobId = button.dataset.jobId;
+        const jobTitle = button.dataset.jobTitle || "this job";
+
+        if (!confirm(`Delete "${jobTitle}"? This will also remove all its applications.`)) {
+            return;
+        }
+
+        button.disabled = true;
+        button.textContent = "Deleting...";
+        message.textContent = "Deleting job...";
+
+        try {
+            const result = await apiRequest(`/jobs/${jobId}`, {
+                method: "DELETE"
+            });
+            message.textContent = result.message || "Job deleted successfully.";
+            await loadJobs();
+        } catch (error) {
+            message.textContent = error.message;
+            button.disabled = false;
+            button.textContent = "Delete";
         }
     });
 
@@ -690,6 +756,11 @@ if (document.querySelector("#my-jobs-list")) {
     // Initialize Change Password form on Settings page
     if (document.querySelector("#change-password-form")) {
         employerChangePassword();
+    }
+
+    // Initialize Delete Account form on Settings page
+    if (document.querySelector("#delete-account-form")) {
+        employerDeleteAccount();
     }
 });
 
@@ -738,6 +809,52 @@ function employerChangePassword() {
         } catch (error) {
             message.textContent = error.message;
         } finally {
+            submitButton.disabled = false;
+        }
+    });
+}
+
+function employerDeleteAccount() {
+    const form = document.querySelector("#delete-account-form");
+    const message = document.querySelector("#delete-account-message");
+    if (!form) return;
+
+    form.querySelectorAll("[data-toggle-password]").forEach(button => {
+        button.addEventListener("click", () => {
+            const input = document.getElementById(button.getAttribute("data-toggle-password"));
+            if (!input) return;
+            const isPassword = input.type === "password";
+            input.type = isPassword ? "text" : "password";
+            button.textContent = isPassword ? "Hide" : "Show";
+            button.setAttribute("aria-label", isPassword ? "Hide password" : "Show password");
+        });
+    });
+
+    form.addEventListener("submit", async event => {
+        event.preventDefault();
+        const password = String(new FormData(form).get("password") || "");
+        if (!password) {
+            message.textContent = "Password is required.";
+            return;
+        }
+        if (!confirm("Are you sure you want to permanently delete your employer account? This action cannot be undone.")) {
+            return;
+        }
+
+        const submitButton = form.querySelector('button[type="submit"]');
+        submitButton.disabled = true;
+        message.textContent = "Deleting account...";
+
+        try {
+            await apiRequest("/auth/account", {
+                method: "DELETE",
+                body: JSON.stringify({ password })
+            });
+            localStorage.removeItem("jobhub_token");
+            localStorage.removeItem("jobhub_user");
+            window.location.href = "../../index.html";
+        } catch (error) {
+            message.textContent = error.message;
             submitButton.disabled = false;
         }
     });

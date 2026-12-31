@@ -401,4 +401,98 @@ describe('JobHub API routes (mocked DB)', () => {
         assert.match(data.message, /withdrawn/i);
         assert.equal(deletedId, '12');
     });
+
+    it('DELETE /api/auth/account validates password and deletes registered user', async () => {
+        const currentHash = await bcrypt.hash('DeleteMe123!', 4);
+        let deletedUserId = null;
+        let clearedInterviewsFor = null;
+
+        pool.execute = async (sql) => {
+            if (sql.includes('SELECT id, password_hash FROM users')) {
+                return [[{ id: 10, password_hash: currentHash }]];
+            }
+            if (sql.includes('SELECT resume_url FROM applicant_profiles')) {
+                return [[]];
+            }
+            return [[]];
+        };
+
+        pool.getConnection = async () => ({
+            beginTransaction: async () => {},
+            execute: async (sql, params) => {
+                if (sql.includes('DELETE FROM interviews WHERE scheduled_by')) {
+                    clearedInterviewsFor = params[0];
+                    return [{ affectedRows: 1 }];
+                }
+                if (sql.includes('DELETE FROM users WHERE id')) {
+                    deletedUserId = params[0];
+                    return [{ affectedRows: 1 }];
+                }
+                return [{}];
+            },
+            commit: async () => {},
+            rollback: async () => {},
+            release: () => {}
+        });
+
+        const wrongPass = await fetch(`${baseUrl}/api/auth/account`, {
+            method: 'DELETE',
+            headers: {
+                Authorization: `Bearer ${employerToken}`,
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ password: 'WrongPassword1!' })
+        });
+        assert.equal(wrongPass.status, 401);
+
+        const res = await fetch(`${baseUrl}/api/auth/account`, {
+            method: 'DELETE',
+            headers: {
+                Authorization: `Bearer ${employerToken}`,
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ password: 'DeleteMe123!' })
+        });
+        assert.equal(res.status, 200);
+        const data = await res.json();
+        assert.match(data.message, /deleted successfully/i);
+        assert.equal(clearedInterviewsFor, 10);
+        assert.equal(deletedUserId, 10);
+    });
+
+    it('DELETE /api/jobs/:id allows employer to delete owned job and rejects others', async () => {
+        let deletedJob = null;
+
+        pool.execute = async (sql, params) => {
+            if (sql.includes('DELETE jobs FROM jobs')) {
+                if (params[0] === '999') {
+                    return [{ affectedRows: 0 }];
+                }
+                deletedJob = { jobId: params[0], ownerId: params[1] };
+                return [{ affectedRows: 1 }];
+            }
+            return [[]];
+        };
+
+        const forbidden = await fetch(`${baseUrl}/api/jobs/5`, {
+            method: 'DELETE',
+            headers: { Authorization: `Bearer ${applicantToken}` }
+        });
+        assert.equal(forbidden.status, 403);
+
+        const notFound = await fetch(`${baseUrl}/api/jobs/999`, {
+            method: 'DELETE',
+            headers: { Authorization: `Bearer ${employerToken}` }
+        });
+        assert.equal(notFound.status, 404);
+
+        const res = await fetch(`${baseUrl}/api/jobs/5`, {
+            method: 'DELETE',
+            headers: { Authorization: `Bearer ${employerToken}` }
+        });
+        assert.equal(res.status, 200);
+        const data = await res.json();
+        assert.match(data.message, /deleted successfully/i);
+        assert.deepEqual(deletedJob, { jobId: '5', ownerId: 10 });
+    });
 });

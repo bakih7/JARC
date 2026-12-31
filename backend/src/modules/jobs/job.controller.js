@@ -71,10 +71,21 @@ async function updateJob(req, res) {
     }
 }
 
+async function deleteJob(req, res) {
+    try {
+        const result = await jobService.deleteJob(req.user.id, req.params.id);
+        res.json(result);
+    } catch (error) {
+        const status = error.status || (error.message.includes('not found') ? 404 : 500);
+        res.status(status).json({ message: error.message });
+    }
+}
+
 module.exports = {
     createJob,
     getAllJobs,
     getMyJobs,
     getJobById,
-    updateJob
+    updateJob,
+    deleteJob
 };

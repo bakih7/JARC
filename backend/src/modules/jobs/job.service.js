@@ -160,10 +160,28 @@ async function updateJob(ownerId, jobId, data) {
     return getJobById(jobId);
 }
 
+async function deleteJob(ownerId, jobId) {
+    const [result] = await pool.execute(
+        `DELETE jobs FROM jobs
+         JOIN companies ON jobs.company_id = companies.id
+         WHERE jobs.id = ? AND companies.owner_id = ?`,
+        [jobId, ownerId]
+    );
+
+    if (result.affectedRows === 0) {
+        const error = new Error('Job not found or you do not own this job');
+        error.status = 404;
+        throw error;
+    }
+
+    return { message: 'Job deleted successfully' };
+}
+
 module.exports = {
     createJob,
     getJobById,
     getAllJobs,
     getEmployerJobs,
-    updateJob
+    updateJob,
+    deleteJob
 };

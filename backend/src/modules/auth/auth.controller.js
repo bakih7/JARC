@@ -46,10 +46,20 @@ async function changePassword(req, res, next) {
     }
 }
 
+async function deleteAccount(req, res, next) {
+    try {
+        const result = await authService.deleteAccount(req.user.id, req.body);
+        res.status(200).json(result);
+    } catch (error) {
+        next(error);
+    }
+}
+
 module.exports = {
     register,
     login,
     forgotPassword,
     resetPassword,
-    changePassword
+    changePassword,
+    deleteAccount
 };

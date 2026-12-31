@@ -13,7 +13,8 @@ const {
     login,
     forgotPassword,
     resetPassword,
-    changePassword
+    changePassword,
+    deleteAccount
 } = require('./auth.controller');
 
 const router = express.Router();
@@ -120,6 +121,17 @@ router.post(
     ],
     validateRequest,
     changePassword
+);
+
+router.delete(
+    '/account',
+    authenticate,
+    authorize('applicant', 'employer'),
+    [
+        body('password').notEmpty().withMessage('Password is required to delete your account')
+    ],
+    validateRequest,
+    deleteAccount
 );
 
 module.exports = router;
